@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ОсОО «Азеллус Прима» («Azellus Prima» LLC) — Судовые двигатели, запчасти, масла и навигация</title>
+
+    <!-- Fonts: Inter, Manrope, JetBrains Mono & Noto Sans SC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@600;700;800&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <script>
+        if (window.tailwind) {
+            tailwind.config = {
+                theme: {
+                    extend: {
+                        fontFamily: {
+                            sans: ['Inter', 'Noto Sans SC', 'sans-serif'],
+                            display: ['Manrope', 'Noto Sans SC', 'sans-serif'],
+                            mono: ['JetBrains Mono', 'monospace'],
+                        },
+                        colors: {
+                            navy: {
+                                950: '#071120',
+                                900: '#0B192C',
+                                800: '#162A45',
+                                700: '#1E3A5F',
+                            },
+                            gold: {
+                                400: '#FACC15',
+                                500: '#EAB308',
+                                600: '#D97706',
+                                700: '#B45309',
+                            }
+                        }
+                    }
+                }
+            };
+        }
+    </script>
+    <style>
+        .bg-industrial-grid {
+            background-image:
+                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 6px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: #f1f5f9; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+        /* Language select: custom chevron */
+        .lang-select {
+            -webkit-appearance: none; appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23FACC15' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat; background-position: right 10px center;
+        }
+        .lang-select option { color: #0B192C; background: #fff; }
+        /* Phones: 16px fields stop iOS from zooming in on tap; room for the bottom action bar */
+        @media (max-width: 639px) {
+            input, select, textarea { font-size: 16px !important; }
+            body { padding-bottom: calc(68px + env(safe-area-inset-bottom)); }
+            #toast { bottom: calc(84px + env(safe-area-inset-bottom)); right: 16px; left: 16px; }
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 font-sans antialiased selection:bg-gold-500 selection:text-navy-950">
+
+    <!-- ==================== REUSABLE AZELLUS PRIMA EMBLEM SYMBOL ==================== -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute;overflow:hidden;pointer-events:none" aria-hidden="true">
+        <defs>
+            <linearGradient id="az-gold" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#FDE047"/>
+                <stop offset="50%" stop-color="#EAB308"/>
+                <stop offset="100%" stop-color="#CA8A04"/>
+            </linearGradient>
+            <linearGradient id="az-navy" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#1E3A5F"/>
+                <stop offset="100%" stop-color="#071120"/>
+            </linearGradient>
+            <symbol id="azellus-emblem" viewBox="0 0 120 120">
+                <!-- Heraldic Shield Base -->
+                <path d="M60 6 L104 20 V56 C104 86 84 105 60 114 C36 105 16 86 16 56 V20 Z" fill="url(#az-navy)" stroke="url(#az-gold)" stroke-width="4.5" stroke-linejoin="round"/>
+                <!-- Inner Shield Frame -->
+                <path d="M60 14 L96 25.5 V55.5 C96 80 79.5 96.5 60 105 C40.5 96.5 24 80 24 55.5 V25.5 Z" fill="none" stroke="#FACC15" stroke-opacity="0.45" stroke-width="1.5"/>
+                <!-- Marine Compass Star (Asellus Primus) -->
+                <path d="M60 18 L63 26.5 L71.5 29.5 L63 32.5 L60 41 L57 32.5 L48.5 29.5 L57 26.5 Z" fill="#FACC15"/>
+                <!-- Bold Geometric Monogram 'A' -->
+                <path d="M60 39 L84 82 H73.5 L68 71 H52 L46.5 82 H36 L60 39 Z M60 53 L55.5 63.5 H64.5 Z" fill="url(#az-gold)"/>
+                <!-- Anchor Flukes & Crossbar -->
+                <path d="M44 78 C50 86 54.5 90 60 92 C65.5 90 70 86 76 78" fill="none" stroke="#FACC15" stroke-width="2.8" stroke-linecap="round"/>
+                <!-- Marine Wave Accent -->
+                <path d="M36 93 Q48 88 60 93 T84 93" fill="none" stroke="#38BDF8" stroke-width="2.4" stroke-linecap="round"/>
+            </symbol>
+        </defs>
+    </svg>
+
+    <!-- ==================== 1. STICKY HEADER ==================== -->
+    <header class="fixed top-0 inset-x-0 z-40 bg-navy-900/95 backdrop-blur-md border-b border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 gap-2 sm:gap-4">
+                <!-- Logo with Custom Azellus Prima Emblem -->
+                <a href="#" class="flex items-center gap-3 group shrink-0">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 flex items-center justify-center group-hover:scale-105 transition-transform drop-shadow-[0_4px_12px_rgba(234,179,8,0.28)]">
+                        <svg class="w-full h-full" aria-label="Azellus Prima Emblem"><use href="#azellus-emblem"/></svg>
+                    </div>
+                    <div>
+                        <span class="block font-display font-extrabold text-white text-sm sm:text-base tracking-wider leading-none whitespace-nowrap">AZELLUS PRIMA</span>
+                        <span class="block text-[11px] text-slate-400 font-medium mt-1 truncate max-w-[130px] sm:max-w-none" data-i18n="header_sub">ОсОО «Азеллус Прима»</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Nav -->
+                <nav class="hidden xl:flex items-center gap-5 2xl:gap-6 text-sm font-medium text-slate-300 whitespace-nowrap">
+                    <a href="#directions" class="hover:text-gold-400 transition-colors" data-i18n="nav_directions">Направления</a>
+                    <a href="#brands" class="hover:text-gold-400 transition-colors" data-i18n="nav_brands">Бренды</a>
+                    <a href="#catalog" class="hover:text-gold-400 transition-colors" data-i18n="nav_catalog">Каталог (476)</a>
+                    <a href="#sn-lookup" class="hover:text-gold-400 transition-colors" data-i18n="nav_sn">Подбор по S/N</a>
+                    <a href="#contacts" class="hover:text-gold-400 transition-colors" data-i18n="nav_contacts">Реквизиты</a>
+                </nav>
+
+                <!-- Right Controls -->
+                <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                    <!-- 5-Language Switcher (compact select: fits phones and desktop) -->
+                    <select id="lang-select" aria-label="Language" class="lang-select bg-navy-800 border border-white/10 rounded-xl text-white text-xs font-bold pl-3 pr-7 py-2 focus:outline-none focus:border-gold-500 cursor-pointer">
+                        <option value="ru">RU</option>
+                        <option value="kz">KZ</option>
+                        <option value="kg">KG</option>
+                        <option value="en">EN</option>
+                        <option value="zh">中文</option>
+                    </select>
+
+                    <!-- Phone -->
+                    <a href="tel:+996556491090" class="hidden lg:flex flex-col items-end text-right px-1.5 group shrink-0 whitespace-nowrap">
+                        <span class="text-white font-semibold text-sm group-hover:text-gold-400 transition-colors font-mono whitespace-nowrap">+996&nbsp;556&nbsp;491&nbsp;090</span>
+                        <span class="text-[10px] text-emerald-400 flex items-center gap-1 whitespace-nowrap">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                            <span data-i18n="header_hours">Пн–Пт 09:00–18:00 (KG)</span>
+                        </span>
+                    </a>
+
+                    <!-- RFQ Cart Button -->
+                    <button type="button" data-action="open-drawer" class="relative hidden sm:inline-flex items-center gap-2 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-sm px-3 2xl:px-4 py-2.5 rounded-xl shadow-lg shadow-gold-600/20 transition-all active:scale-95 whitespace-nowrap">
+                        <i data-lucide="clipboard-list" class="w-5 h-5 shrink-0"></i>
+                        <span class="hidden md:inline xl:hidden 2xl:inline" data-i18n="btn_rfq">Заявка на КП</span>
+                        <span id="header-rfq-count" class="inline-flex items-center justify-center min-w-[20px] h-[20px] px-1 text-[11px] font-bold bg-navy-950 text-gold-400 rounded-full">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button type="button" data-action="toggle-mobile-menu" class="xl:hidden p-2 rounded-xl bg-white/5 text-slate-300 hover:text-white hover:bg-white/10" aria-label="Menu">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden xl:hidden bg-navy-950 border-t border-white/10 px-4 pt-3 pb-5 space-y-1.5">
+            <a href="#directions" data-action="toggle-mobile-menu" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 text-sm font-medium" data-i18n="nav_directions">Направления</a>
+            <a href="#brands" data-action="toggle-mobile-menu" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 text-sm font-medium" data-i18n="nav_brands">Бренды</a>
+            <a href="#catalog" data-action="toggle-mobile-menu" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 text-sm font-medium" data-i18n="nav_catalog">Каталог (476)</a>
+            <a href="#sn-lookup" data-action="toggle-mobile-menu" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 text-sm font-medium" data-i18n="nav_sn">Подбор по S/N</a>
+            <a href="#contacts" data-action="toggle-mobile-menu" class="block px-4 py-2.5 rounded-xl text-slate-200 hover:bg-white/5 text-sm font-medium" data-i18n="nav_contacts">Реквизиты</a>
+            <div class="pt-3 mt-2 border-t border-white/10 flex items-center justify-between px-4">
+                <a href="tel:+996556491090" class="text-gold-400 font-mono font-semibold text-sm">+996 556 491 090</a>
+                <a href="https://wa.me/996556491090" target="_blank" rel="noopener noreferrer" class="text-xs bg-emerald-600 text-white px-3 py-1.5 rounded-lg font-bold">WhatsApp</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 2. HERO SECTION ==================== -->
+    <section class="relative pt-28 pb-16 lg:pt-36 lg:pb-24 bg-navy-900 bg-industrial-grid overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-gold-600/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 -left-24 w-96 h-96 bg-sky-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-8">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-navy-800 border border-white/10 text-gold-400 text-xs font-semibold uppercase tracking-wide mb-6">
+                        <span class="w-2 h-2 rounded-full bg-gold-500"></span>
+                        <span data-i18n="hero_badge">ОсОО «Азеллус Прима» • B2B Оптовые поставки</span>
+                    </div>
+
+                    <h1 class="font-display font-extrabold text-3xl sm:text-5xl text-white leading-[1.12] tracking-tight" data-i18n="hero_title">
+                        Судовые двигатели, запчасти, масла и навигационное оборудование
+                    </h1>
+
+                    <p class="mt-5 text-base sm:text-lg text-slate-300 max-w-2xl leading-relaxed" data-i18n="hero_desc">
+                        Оптовые поставки оригинальных и OEM-комплектующих Caterpillar, Deutz, MAN, MTU, судовых масел, навигационных систем Furuno/Simrad и вспомогательного оборудования для морского и речного флота.
+                    </p>
+
+                    <!-- Quick Search -->
+                    <form id="hero-search-form" class="mt-8 max-w-2xl">
+                        <div class="flex flex-col sm:flex-row gap-2.5 p-2 rounded-2xl bg-navy-800/90 border border-white/15 shadow-2xl">
+                            <div class="relative flex-1">
+                                <i data-lucide="search" class="w-5 h-5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                                <input type="text" id="hero-search-input" data-i18n-ph="search_ph" placeholder="Поиск по бренду, модели или названию (C18, Furuno, турбокомпрессор)..." class="w-full pl-11 pr-4 py-3.5 bg-navy-950/90 text-white placeholder-slate-400 rounded-xl border border-white/10 focus:outline-none focus:border-gold-500 text-sm">
+                            </div>
+                            <button type="submit" class="px-6 py-3.5 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-sm rounded-xl transition-colors whitespace-nowrap" data-i18n="btn_find">
+                                Найти в каталоге
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="mt-7 flex flex-wrap gap-3.5">
+                        <a href="#catalog" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white text-navy-950 hover:bg-slate-100 font-bold text-sm shadow-lg transition-all">
+                            <span data-i18n="btn_open_cat">Открыть каталог (476)</span>
+                            <i data-lucide="arrow-down" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#sn-lookup" class="inline-flex items-center gap-2 px-6 py-3.5 rounded-xl bg-white/5 hover:bg-white/10 text-white border border-white/15 font-semibold text-sm transition-all">
+                            <i data-lucide="cpu" class="w-4 h-4 text-gold-400"></i>
+                            <span data-i18n="btn_sn_hero">Подбор по S/N двигателя</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Emblem & Technical Card -->
+                <div class="lg:col-span-4 hidden lg:block">
+                    <div class="rounded-3xl bg-gradient-to-b from-navy-800 to-navy-950 border border-white/10 p-6 shadow-2xl">
+                        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-5">
+                            <span class="text-xs font-mono text-gold-400">OEM // MARINE &amp; YACHT</span>
+                            <span class="inline-flex items-center gap-1.5 text-xs text-emerald-400 font-medium">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                                <span data-i18n="hero_card_live">B2B Снабжение</span>
+                            </span>
+                        </div>
+                        <!-- Brand Crest Showcase -->
+                        <div class="flex flex-col items-center justify-center py-3 mb-4 rounded-2xl bg-navy-900/70 border border-white/5">
+                            <svg class="w-24 h-24 drop-shadow-[0_6px_18px_rgba(234,179,8,0.28)]" aria-hidden="true"><use href="#azellus-emblem"/></svg>
+                            <div class="mt-2 font-display font-extrabold text-sm tracking-[0.2em] text-white">AZELLUS PRIMA</div>
+                            <div class="text-[10px] font-mono text-gold-400/90 mt-0.5 uppercase tracking-widest">Marine Power &amp; Parts</div>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <div class="p-3.5 rounded-2xl bg-navy-900 border border-white/5 text-center">
+                                <div id="hero-stat-count" class="font-display font-extrabold text-2xl text-white">476</div>
+                                <div class="text-[11px] text-slate-400 mt-1" data-i18n="stat_items">Позиций в каталоге</div>
+                            </div>
+                            <div class="p-3.5 rounded-2xl bg-navy-900 border border-white/5 text-center">
+                                <div class="font-display font-extrabold text-2xl text-gold-400">5</div>
+                                <div class="text-[11px] text-slate-400 mt-1" data-i18n="stat_langs">Языков: RU/KZ/KG/EN/ZH</div>
+                            </div>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/5 border border-white/5 space-y-2.5 text-xs text-slate-300">
+                            <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i><span data-i18n="hero_pt1">Двигатели CAT, Deutz, MAN, MTU</span></div>
+                            <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i><span data-i18n="hero_pt2">Навигация Furuno, Simrad, Raymarine, Sailor</span></div>
+                            <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i><span data-i18n="hero_pt3">Масла Mobilgard, Shell, Castrol, CAT</span></div>
+                            <div class="flex items-center gap-2.5"><i data-lucide="check-circle-2" class="w-4 h-4 text-gold-400 shrink-0"></i><span data-i18n="hero_pt4">Сепараторы Alfa Laval, редукторы ZF</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. COMPANY ACTIVITY DIRECTIONS ==================== -->
+    <section id="directions" class="py-14 lg:py-20 bg-white border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="max-w-3xl mb-10">
+                <span class="text-gold-600 font-bold text-xs uppercase tracking-widest" data-i18n="dir_kicker">Профиль деятельности</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 mt-1" data-i18n="dir_title">Направления поставок</h2>
+                <p class="text-slate-600 text-sm sm:text-base mt-2.5" data-i18n="dir_sub">Оптовая торговля машинами, оборудованием, двигателями, запчастями, судовым навигационным и вспомогательным оборудованием.</p>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-gold-500 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4"><i data-lucide="cog" class="w-5 h-5"></i></div>
+                    <h3 class="font-display font-bold text-base text-navy-900" data-i18n="dir1_t">Судовые двигатели и ДГ</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="dir1_d">Главные и вспомогательные силовые установки CAT, Deutz, MAN, MTU.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-gold-500 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4"><i data-lucide="wrench" class="w-5 h-5"></i></div>
+                    <h3 class="font-display font-bold text-base text-navy-900" data-i18n="dir2_t">Запчасти OEM / Оригинал</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="dir2_d">Форсунки, ТНВД, турбины, ЦПГ, прокладки, фильтры и помпы забортной воды.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-gold-500 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4"><i data-lucide="droplets" class="w-5 h-5"></i></div>
+                    <h3 class="font-display font-bold text-base text-navy-900" data-i18n="dir3_t">Судовые масла и ОЖ</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="dir3_d">Бочковые и канистровые поставки Mobilgard, Shell Gadinia/Argina, Castrol, CAT DEO.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-slate-50 border border-slate-200 hover:border-gold-500 transition-all">
+                    <div class="w-11 h-11 rounded-xl bg-navy-900 text-gold-400 flex items-center justify-center mb-4"><i data-lucide="radar" class="w-5 h-5"></i></div>
+                    <h3 class="font-display font-bold text-base text-navy-900" data-i18n="dir4_t">Навигация и судовые системы</h3>
+                    <p class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed" data-i18n="dir4_d">Радары, GPS, АИС, ГМССБ, сепараторы Alfa Laval, редукторы ZF и Twin Disc.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. BRANDS SHOWCASE ==================== -->
+    <section id="brands" class="py-14 bg-slate-100/80 border-b border-slate-200">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 mb-8">
+                <div>
+                    <span class="text-gold-600 font-bold text-xs uppercase tracking-widest" data-i18n="brands_kicker">Фильтр по производителю</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 mt-1" data-i18n="brands_title">Ключевые бренды</h2>
+                </div>
+                <p class="text-slate-500 text-sm" data-i18n="brands_hint">Нажмите на бренд для перехода к его позициям в каталоге.</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <button type="button" data-jump-brand="Caterpillar" class="group p-5 rounded-2xl bg-white hover:bg-navy-900 border border-slate-200 hover:border-gold-500 text-left transition-all shadow-sm hover:shadow-lg">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-gold-500 text-navy-950 font-display font-extrabold text-xs">CAT</span>
+                    <div class="mt-3 font-display font-bold text-navy-900 group-hover:text-white">Caterpillar</div>
+                    <div class="text-[11px] text-slate-500 group-hover:text-slate-300 mt-1">C9.3, C18, C32, 3512C</div>
+                </button>
+                <button type="button" data-jump-brand="Deutz" class="group p-5 rounded-2xl bg-white hover:bg-navy-900 border border-slate-200 hover:border-gold-500 text-left transition-all shadow-sm hover:shadow-lg">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-navy-900 group-hover:bg-gold-500 text-white group-hover:text-navy-950 font-display font-extrabold text-xs transition-colors">DEUTZ</span>
+                    <div class="mt-3 font-display font-bold text-navy-900 group-hover:text-white">Deutz</div>
+                    <div class="text-[11px] text-slate-500 group-hover:text-slate-300 mt-1">1013, 1015, 2015, 620</div>
+                </button>
+                <button type="button" data-jump-brand="MAN" class="group p-5 rounded-2xl bg-white hover:bg-navy-900 border border-slate-200 hover:border-gold-500 text-left transition-all shadow-sm hover:shadow-lg">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-navy-900 group-hover:bg-gold-500 text-white group-hover:text-navy-950 font-display font-extrabold text-xs transition-colors">MAN</span>
+                    <div class="mt-3 font-display font-bold text-navy-900 group-hover:text-white">MAN Marine</div>
+                    <div class="text-[11px] text-slate-500 group-hover:text-slate-300 mt-1">D2862, D2868, D2876</div>
+                </button>
+                <button type="button" data-jump-brand="MTU" class="group p-5 rounded-2xl bg-white hover:bg-navy-900 border border-slate-200 hover:border-gold-500 text-left transition-all shadow-sm hover:shadow-lg">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-navy-900 group-hover:bg-gold-500 text-white group-hover:text-navy-950 font-display font-extrabold text-xs transition-colors">MTU</span>
+                    <div class="mt-3 font-display font-bold text-navy-900 group-hover:text-white">MTU</div>
+                    <div class="text-[11px] text-slate-500 group-hover:text-slate-300 mt-1">Series 2000 &amp; 4000</div>
+                </button>
+                <button type="button" data-jump-brand="oils_group" class="group p-5 rounded-2xl bg-white hover:bg-navy-900 border border-slate-200 hover:border-gold-500 text-left transition-all shadow-sm hover:shadow-lg">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-amber-100 group-hover:bg-gold-500 text-amber-800 group-hover:text-navy-950 font-display font-extrabold text-xs transition-colors">OILS</span>
+                    <div class="mt-3 font-display font-bold text-navy-900 group-hover:text-white" data-i18n="brand_oils">Масла</div>
+                    <div class="text-[11px] text-slate-500 group-hover:text-slate-300 mt-1">Mobil, Shell, Castrol</div>
+                </button>
+                <button type="button" data-jump-brand="nav_aux_group" class="group p-5 rounded-2xl bg-white hover:bg-navy-900 border border-slate-200 hover:border-gold-500 text-left transition-all shadow-sm hover:shadow-lg">
+                    <span class="inline-block px-2.5 py-1 rounded-lg bg-sky-100 group-hover:bg-gold-500 text-sky-800 group-hover:text-navy-950 font-display font-extrabold text-xs transition-colors">NAV/AUX</span>
+                    <div class="mt-3 font-display font-bold text-navy-900 group-hover:text-white" data-i18n="brand_nav">Навигация / Всп.</div>
+                    <div class="text-[11px] text-slate-500 group-hover:text-slate-300 mt-1">Furuno, ZF, Alfa Laval</div>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. INTERACTIVE CATALOG  ==================== -->
+    <section id="catalog" class="py-16 lg:py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+                <div>
+                    <span class="text-gold-600 font-bold text-xs uppercase tracking-widest" data-i18n="cat_kicker">Интерактивный B2B каталог</span>
+                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 mt-1" data-i18n="cat_title">Каталог продукции</h2>
+                </div>
+                <div class="relative w-full lg:w-96">
+                    <i data-lucide="search" class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+                    <input type="text" id="catalog-search" data-i18n-ph="search_ph" placeholder="Поиск по бренду, модели или названию..." class="w-full pl-10 pr-4 py-2.5 bg-white border border-slate-200 rounded-xl text-sm focus:outline-none focus:border-gold-500 focus:ring-2 focus:ring-gold-500/20">
+                </div>
+            </div>
+
+            <!-- Filter Bar -->
+            <div class="bg-white p-4 sm:p-5 rounded-2xl border border-slate-200 shadow-sm mb-8 space-y-4">
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-xs font-bold text-slate-400 uppercase mr-1" data-i18n="lbl_cat">Категория:</span>
+                    <div id="cat-tabs" class="flex flex-wrap gap-2"></div>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-100">
+                    <span class="text-xs font-bold text-slate-400 uppercase mr-1" data-i18n="lbl_brand">Бренд:</span>
+                    <div id="brand-pills" class="flex flex-wrap gap-2"></div>
+                    <button type="button" data-action="reset-filters" id="btn-reset" class="hidden ml-auto text-xs font-semibold text-gold-600 hover:text-gold-700 underline" data-i18n="btn_reset">Сбросить фильтры</button>
+                </div>
+            </div>
+
+            <!-- Results Count Info -->
+            <div class="flex items-center justify-between mb-5 text-xs sm:text-sm text-slate-500">
+                <div id="catalog-summary"></div>
+            </div>
+
+            <!-- Grid -->
+            <div id="catalog-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+            <!-- Pagination Controls -->
+            <div id="pagination-controls" class="mt-10 flex flex-wrap items-center justify-center gap-3"></div>
+
+            <!-- Empty State -->
+            <div id="catalog-empty" class="hidden text-center py-16 bg-white rounded-2xl border border-slate-200 px-4">
+                <i data-lucide="search-x" class="w-12 h-12 mx-auto text-slate-300 mb-3"></i>
+                <h3 class="font-display font-bold text-lg text-navy-900" data-i18n="empty_t">Ничего не найдено</h3>
+                <p class="text-slate-500 text-sm mt-1 max-w-md mx-auto" data-i18n="empty_d">Отправьте нам OEM-номер или S/N двигателя — мы найдём и поставим нужную позицию под заказ.</p>
+                <div class="mt-5 flex justify-center gap-3">
+                    <button type="button" data-action="reset-filters" class="px-4 py-2 rounded-xl border border-slate-300 text-sm font-semibold text-slate-700 hover:bg-slate-50" data-i18n="btn_show_all_cat">Показать весь каталог</button>
+                    <a href="#sn-lookup" class="px-4 py-2 rounded-xl bg-gold-500 text-navy-950 text-sm font-bold hover:bg-gold-600" data-i18n="btn_go_sn">Запрос по S/N</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. ENGINE S/N LOOKUP ==================== -->
+    <section id="sn-lookup" class="py-16 lg:py-24 bg-navy-900 bg-industrial-grid text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5">
+                    <span class="inline-block px-3 py-1 rounded-full bg-gold-500/15 text-gold-400 text-xs font-bold uppercase tracking-wider mb-4" data-i18n="sn_kicker">Инженерный подбор</span>
+                    <h2 class="font-display font-extrabold text-3xl sm:text-4xl leading-tight" data-i18n="sn_title">Подбор запчастей по серийному номеру (S/N)</h2>
+                    <p class="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed" data-i18n="sn_desc">Укажите бренд, модель и серийный номер двигателя (например, CAT C18 или MTU 12V 4000). Мы сверим детали по оригинальным каталогам и подготовим официальное КП.</p>
+                    <div class="mt-8 space-y-4 text-sm text-slate-300">
+                        <div class="flex items-start gap-3"><span class="w-7 h-7 rounded-lg bg-gold-500 text-navy-950 font-bold flex items-center justify-center shrink-0">1</span><span data-i18n="sn_s1">Точная идентификация по шильдику двигателя (S/N)</span></div>
+                        <div class="flex items-start gap-3"><span class="w-7 h-7 rounded-lg bg-gold-500 text-navy-950 font-bold flex items-center justify-center shrink-0">2</span><span data-i18n="sn_s2">Проверка наличия на складах и актуальных OEM-замен</span></div>
+                        <div class="flex items-start gap-3"><span class="w-7 h-7 rounded-lg bg-gold-500 text-navy-950 font-bold flex items-center justify-center shrink-0">3</span><span data-i18n="sn_s3">Мгновенная отправка заявки в WhatsApp или отдел продаж</span></div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7">
+                    <form id="sn-form" class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
+                        <h3 class="font-display font-bold text-xl text-navy-900" data-i18n="sn_form_t">Форма подбора по S/N</h3>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1" data-i18n="sn_lbl_brand">Бренд *</label>
+                                <select id="sn-brand" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+                                    <option value="Caterpillar">Caterpillar</option>
+                                    <option value="Deutz">Deutz</option>
+                                    <option value="MAN">MAN</option>
+                                    <option value="MTU">MTU</option>
+                                    <option value="Other">Other / Другой</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-slate-700 uppercase mb-1" data-i18n="sn_lbl_model">Модель и S/N двигателя *</label>
+                                <input type="text" id="sn-model" required placeholder="CAT C18 / S/N" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm font-mono focus:outline-none focus:border-gold-500">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-slate-700 uppercase mb-1" data-i18n="sn_lbl_parts">Нужные запчасти / артикулы *</label>
+                            <textarea id="sn-parts" rows="3" required placeholder="oil filter, injector, sea water pump..." class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-gold-500"></textarea>
+                        </div>
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <input type="text" id="sn-name" required data-i18n-ph="ph_name_comp" placeholder="Имя и Компания *" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+                            <input type="text" id="sn-contact" required data-i18n-ph="ph_contact" placeholder="Телефон / Email *" class="w-full px-3.5 py-3 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+                        </div>
+                        <div class="pt-2 flex flex-col sm:flex-row gap-3">
+                            <button type="submit" class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition-colors">
+                                <i data-lucide="mail" class="w-4 h-4"></i>
+                                <span data-i18n="btn_sn_email">Отправить на Email</span>
+                            </button>
+                            <button type="button" data-action="sn-whatsapp" class="flex-1 inline-flex items-center justify-center gap-2 py-3.5 px-5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i>
+                                <span data-i18n="btn_send_wa">Отправить в WhatsApp</span>
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 7. LEGAL REQUISITES & CONTACTS ==================== -->
+    <section id="contacts" class="py-16 lg:py-24 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="mb-10">
+                <span class="text-gold-600 font-bold text-xs uppercase tracking-widest" data-i18n="req_kicker">Юридическая информация</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-navy-900 mt-1" data-i18n="req_title">Реквизиты и контакты</h2>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-8">
+                <!-- Requisites Card -->
+                <div class="lg:col-span-7 bg-slate-50 rounded-3xl border border-slate-200 p-6 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-4 pb-5 mb-6 border-b border-slate-200">
+                        <div class="flex items-center gap-3.5">
+                            <svg class="w-11 h-11 shrink-0" aria-hidden="true"><use href="#azellus-emblem"/></svg>
+                            <div>
+                                <span class="text-xs font-bold uppercase text-gold-600" data-i18n="req_card">Карточка компании</span>
+                                <h3 class="font-display font-extrabold text-xl text-navy-900 mt-0.5" data-i18n="comp_short">ОсОО «Азеллус Прима»</h3>
+                            </div>
+                        </div>
+                        <button type="button" data-action="copy-requisites" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-navy-800 text-white text-xs font-bold transition-all active:scale-95">
+                            <i data-lucide="copy" class="w-4 h-4 text-gold-400"></i>
+                            <span data-i18n="btn_copy_req">Скопировать реквизиты</span>
+                        </button>
+                    </div>
+
+                    <dl class="space-y-4 text-sm">
+                        <div class="grid sm:grid-cols-3 gap-1 pb-3 border-b border-slate-200/70">
+                            <dt class="text-slate-500 font-medium" data-i18n="req_lbl_full">Полное наименование</dt>
+                            <dd class="sm:col-span-2 font-semibold text-navy-900" data-i18n="comp_full">Общество с ограниченной ответственностью «Азеллус Прима»</dd>
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-1 pb-3 border-b border-slate-200/70">
+                            <dt class="text-slate-500 font-medium" data-i18n="req_lbl_dir">Генеральный директор</dt>
+                            <dd class="sm:col-span-2 font-semibold text-navy-900" data-i18n="comp_director">Инамшаева Умида Бахтияровна</dd>
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-1 pb-3 border-b border-slate-200/70">
+                            <dt class="text-slate-500 font-medium" data-i18n="req_lbl_ids">ИНН / ОКПО / Рег. №</dt>
+                            <dd class="sm:col-span-2 flex flex-wrap gap-2">
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-mono text-xs font-semibold">INN: 03006202210223</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-mono text-xs font-semibold">OKPO: 31546603</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 font-mono text-xs font-semibold">Reg: 207375-3301-ООО</span>
+                            </dd>
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-1 pb-3 border-b border-slate-200/70">
+                            <dt class="text-slate-500 font-medium" data-i18n="req_lbl_addr">Юридический адрес</dt>
+                            <dd class="sm:col-span-2 text-slate-800" data-i18n="comp_addr">Кыргызская Республика, г. Бишкек, Свердловский район, ул. Суюмбаева, 142/2</dd>
+                        </div>
+                        <div class="grid sm:grid-cols-3 gap-1">
+                            <dt class="text-slate-500 font-medium" data-i18n="req_lbl_act">Основная деятельность</dt>
+                            <dd class="sm:col-span-2 text-slate-700 text-xs sm:text-sm leading-relaxed" data-i18n="dir_sub">Оптовая торговля машинами, оборудованием, двигателями, запчастями, судовым навигационным и вспомогательным оборудованием.</dd>
+                        </div>
+                    </dl>
+                </div>
+
+                <!-- Direct Contact Card -->
+                <div class="lg:col-span-5 flex flex-col gap-6">
+                    <div class="bg-navy-900 text-white rounded-3xl p-6 sm:p-8 shadow-xl">
+                        <span class="text-xs font-bold uppercase tracking-wider text-gold-400" data-i18n="contact_sales">Отдел оптовых продаж</span>
+                        <a href="tel:+996556491090" class="block font-mono font-bold text-2xl sm:text-3xl text-white hover:text-gold-400 transition-colors mt-2">+996 556 491 090</a>
+                        <div class="mt-5 flex flex-wrap gap-3">
+                            <a href="https://wa.me/996556491090" target="_blank" rel="noopener noreferrer" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition-colors">
+                                <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp
+                            </a>
+                            <a href="tel:+996556491090" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-sm transition-colors">
+                                <i data-lucide="phone" class="w-4 h-4"></i> <span data-i18n="btn_call">Позвонить</span>
+                            </a>
+                        </div>
+                        <div class="mt-6 pt-5 border-t border-white/10">
+                            <div class="text-xs text-slate-400 mb-1">Email</div>
+                            <a href="mailto:info@azellus-prima.com" class="font-mono text-base font-semibold text-gold-400 hover:underline">info@azellus-prima.com</a>
+                        </div>
+                    </div>
+
+                    <div class="bg-slate-50 rounded-3xl border border-slate-200 p-6 flex items-start gap-4">
+                        <div class="w-11 h-11 rounded-xl bg-gold-500/15 text-gold-600 flex items-center justify-center shrink-0">
+                            <i data-lucide="map-pin" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-display font-bold text-navy-900 text-base" data-i18n="office_t">Офис в Бишкеке</h4>
+                            <p class="text-sm text-slate-600 mt-1" data-i18n="comp_addr">Кыргызская Республика, г. Бишкек, Свердловский район, ул. Суюмбаева, 142/2</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 8. RFQ CART DRAWER ==================== -->
+    <div id="rfq-overlay" data-action="close-drawer" class="fixed inset-0 bg-navy-950/60 backdrop-blur-sm z-50 hidden opacity-0 transition-opacity duration-300"></div>
+    <aside id="rfq-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl transform translate-x-full transition-transform duration-300 flex flex-col">
+        <div class="px-6 py-5 bg-navy-900 text-white flex items-center justify-between">
+            <div class="flex items-center gap-3">
+                <svg class="w-8 h-8 shrink-0" aria-hidden="true"><use href="#azellus-emblem"/></svg>
+                <div>
+                    <h3 class="font-display font-bold text-lg leading-tight" data-i18n="drawer_t">Заявка на КП (RFQ)</h3>
+                    <p class="text-xs text-slate-400" data-i18n="comp_short">ОсОО «Азеллус Прима»</p>
+                </div>
+            </div>
+            <button type="button" data-action="close-drawer" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div id="rfq-list" class="flex-1 overflow-y-auto p-5 space-y-3 custom-scrollbar"></div>
+
+        <div id="rfq-footer" class="p-5 bg-slate-50 border-t border-slate-200 space-y-2.5">
+            <input type="text" id="rfq-name" data-i18n-ph="ph_name" placeholder="Ваше имя *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+            <input type="text" id="rfq-company" data-i18n-ph="ph_comp" placeholder="Компания" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+            <input type="text" id="rfq-contact" data-i18n-ph="ph_contact" placeholder="Телефон / Email *" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+            <input type="text" id="rfq-comment" data-i18n-ph="ph_comment" placeholder="Комментарий / город доставки" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-slate-200 text-sm focus:outline-none focus:border-gold-500">
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+                <button type="button" data-action="rfq-whatsapp" class="inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs sm:text-sm transition-colors">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> <span data-i18n="btn_wa_short">WhatsApp</span>
+                </button>
+                <button type="button" data-action="rfq-email" class="inline-flex items-center justify-center gap-1.5 py-3 px-3 rounded-xl bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-xs sm:text-sm transition-colors">
+                    <i data-lucide="mail" class="w-4 h-4"></i> <span data-i18n="btn_email_short">Email</span>
+                </button>
+            </div>
+            <button type="button" data-action="rfq-copy" class="w-full inline-flex items-center justify-center gap-2 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 font-semibold text-xs transition-colors">
+                <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                <span data-i18n="btn_copy_rfq">Скопировать текст заявки</span>
+            </button>
+        </div>
+    </aside>
+
+    <!-- ==================== 9. FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-white/10 py-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4 text-xs">
+            <div class="flex items-center gap-3 flex-wrap justify-center md:justify-start">
+                <svg class="w-8 h-8 shrink-0" aria-hidden="true"><use href="#azellus-emblem"/></svg>
+                <span class="font-display font-bold text-white" data-i18n="comp_short">ОсОО «Азеллус Прима»</span>
+                <span class="mx-1">•</span>
+                <span class="font-mono">INN: 03006202210223</span>
+                <span class="mx-1">•</span>
+                <span class="font-mono">OKPO: 31546603</span>
+            </div>
+            <div class="text-center md:text-right space-y-1">
+                <div>© 2026 <span data-i18n="comp_short">ОсОО «Азеллус Прима»</span>. <span data-i18n="rights">Все права защищены.</span></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Mobile Bottom Action Bar (phones only) -->
+    <nav class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-navy-950/95 backdrop-blur-md border-t border-white/10 px-3 pt-2" style="padding-bottom: calc(8px + env(safe-area-inset-bottom));" aria-label="Quick actions">
+        <div class="grid grid-cols-3 gap-2">
+            <a href="tel:+996556491090" class="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-white/5 text-white active:bg-white/15">
+                <i data-lucide="phone" class="w-5 h-5 text-gold-400"></i>
+                <span class="text-[11px] font-semibold leading-none" data-i18n="btn_call">Позвонить</span>
+            </a>
+            <a href="https://wa.me/996556491090" target="_blank" rel="noopener noreferrer" class="flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-emerald-600 text-white active:bg-emerald-500">
+                <i data-lucide="message-circle" class="w-5 h-5"></i>
+                <span class="text-[11px] font-semibold leading-none">WhatsApp</span>
+            </a>
+            <button type="button" data-action="open-drawer" class="relative flex flex-col items-center justify-center gap-1 py-2 rounded-xl bg-gold-500 text-navy-950 active:bg-gold-600">
+                <i data-lucide="clipboard-list" class="w-5 h-5"></i>
+                <span class="text-[11px] font-bold leading-none" data-i18n="btn_rfq">Заявка на КП</span>
+                <span id="mobile-rfq-count" class="absolute top-1 right-2 inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 text-[10px] font-bold bg-navy-950 text-gold-400 rounded-full">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Toast -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none">
+        <div class="bg-navy-900 text-white px-5 py-3.5 rounded-2xl shadow-2xl border border-white/10 flex items-center gap-3 text-sm font-medium">
+            <span class="w-2.5 h-2.5 rounded-full bg-gold-500 shrink-0"></span>
+            <span id="toast-msg">OK</span>
+        </div>
+    </div>
+
+    <script>
+        // ==================== 1. TRANSLATIONS (RU / EN / KZ / ZH / KG) ====================
+        const i18n = {
+            ru: {
+                header_sub: "ОсОО «Азеллус Прима»",
+                comp_short: "ОсОО «Азеллус Прима»",
+                comp_full: "Общество с ограниченной ответственностью «Азеллус Прима»",
+                comp_director: "Инамшаева Умида Бахтияровна",
+                comp_addr: "Кыргызская Республика, г. Бишкек, Свердловский район, ул. Суюмбаева, 142/2",
+                nav_directions: "Направления", nav_brands: "Бренды", nav_catalog: "Каталог ({count})", nav_sn: "Подбор по S/N", nav_contacts: "Реквизиты",
+                header_hours: "Пн–Пт 09:00–18:00 (KG)", btn_rfq: "Заявка на КП",
+                hero_badge: "ОсОО «Азеллус Прима» • B2B Оптовые поставки",
+                hero_title: "Судовые двигатели, запчасти, масла и навигационное оборудование",
+                hero_desc: "Оптовые поставки оригинальных и OEM-комплектующих Caterpillar, Deutz, MAN, MTU, судовых масел, навигационных систем Furuno/Simrad и вспомогательного оборудования для морского и речного флота.",
+                search_ph: "Поиск по бренду, модели или названию (C18, Furuno, турбокомпрессор)...",
+                btn_find: "Найти в каталоге", btn_open_cat: "Открыть каталог ({count})", btn_sn_hero: "Подбор по S/N двигателя",
+                hero_card_live: "B2B Снабжение", stat_items: "Позиций в каталоге", stat_langs: "Языков: RU/KZ/KG/EN/ZH",
+                hero_pt1: "Двигатели CAT, Deutz, MAN, MTU", hero_pt2: "Навигация Furuno, Simrad, Raymarine, Sailor", hero_pt3: "Масла Mobilgard, Shell, Castrol, CAT", hero_pt4: "Сепараторы Alfa Laval, редукторы ZF",
+                dir_kicker: "Профиль деятельности", dir_title: "Направления поставок",
+                dir_sub: "Оптовая торговля машинами, оборудованием, двигателями, запчастями, судовым навигационным и вспомогательным оборудованием.",
+                dir1_t: "Судовые двигатели и ДГ", dir1_d: "Главные и вспомогательные силовые установки CAT, Deutz, MAN, MTU.",
+                dir2_t: "Запчасти OEM / Оригинал", dir2_d: "Форсунки, ТНВД, турбины, ЦПГ, прокладки, фильтры и помпы забортной воды.",
+                dir3_t: "Судовые масла и ОЖ", dir3_d: "Бочковые и канистровые поставки Mobilgard, Shell Gadinia/Argina, Castrol, CAT DEO.",
+                dir4_t: "Навигация и судовые системы", dir4_d: "Радары, GPS, АИС, ГМССБ, сепараторы Alfa Laval, редукторы ZF и Twin Disc.",
+                brands_kicker: "Фильтр по производителю", brands_title: "Ключевые бренды", brands_hint: "Нажмите на бренд для перехода к его позициям в каталоге.",
+                brand_oils: "Масла", brand_nav: "Навигация / Всп.",
+                cat_kicker: "Интерактивный B2B каталог", cat_title: "Каталог продукции", lbl_cat: "Категория:", lbl_brand: "Бренд:", btn_reset: "Сбросить фильтры",
+                cat_all: "Все", cat_engines: "Двигатели", cat_parts: "Запчасти", cat_oils: "Масла", cat_navigation: "Навигация", cat_auxiliary: "Вспомогательное",
+                br_all: "Все", br_oils: "Масла", br_nav: "Навигация и Всп.",
+                in_stock: "В наличии", on_order: "Под заказ", add_rfq: "+ В заявку на КП", price_req: "Цена по запросу",
+                show_more: "Показать ещё (+12)", show_all: "Показать все", showing: "Показано", of: "из",
+                empty_t: "Ничего не найдено", empty_d: "Отправьте нам OEM-номер или S/N двигателя — мы найдём и поставим нужную позицию под заказ.", btn_show_all_cat: "Показать весь каталог", btn_go_sn: "Запрос по S/N",
+                sn_kicker: "Инженерный подбор", sn_title: "Подбор запчастей по серийному номеру (S/N)",
+                sn_desc: "Укажите бренд, модель и серийный номер двигателя (например, CAT C18 или MTU 12V 4000). Мы сверим детали по оригинальным каталогам и подготовим официальное КП.",
+                sn_s1: "Точная идентификация по шильдику двигателя (S/N)", sn_s2: "Проверка наличия на складах и актуальных OEM-замен", sn_s3: "Мгновенная отправка заявки в WhatsApp или отдел продаж",
+                sn_form_t: "Форма подбора по S/N", sn_lbl_brand: "Бренд *", sn_lbl_model: "Модель и S/N двигателя *", sn_lbl_parts: "Нужные запчасти / артикулы *",
+                ph_name_comp: "Имя и Компания *", ph_contact: "Телефон / Email *", btn_sn_email: "Отправить на Email", btn_send_wa: "Отправить в WhatsApp",
+                req_kicker: "Юридическая информация", req_title: "Реквизиты и контакты", req_card: "Карточка компании", btn_copy_req: "Скопировать реквизиты",
+                req_lbl_full: "Полное наименование", req_lbl_dir: "Генеральный директор", req_lbl_ids: "ИНН / ОКПО / Рег. №", req_lbl_addr: "Юридический адрес", req_lbl_act: "Основная деятельность",
+                contact_sales: "Отдел оптовых продаж", btn_call: "Позвонить", office_t: "Офис в Бишкеке",
+                drawer_t: "Заявка на КП (RFQ)", ph_name: "Ваше имя *", ph_comp: "Компания", ph_comment: "Комментарий / город доставки",
+                btn_wa_short: "WhatsApp", btn_email_short: "Email", btn_copy_rfq: "Скопировать текст заявки",
+                drawer_empty_t: "Заявка пуста", drawer_empty_d: "Добавьте нужные позиции из каталога для расчёта стоимости.",
+                price_lead: "Цена и срок — по запросу", oem_by_sn: "По S/N двигателя", rights: "Все права защищены.",
+                toast_oem: "OEM-номер скопирован: ", toast_req: "Реквизиты скопированы", toast_added: "Добавлено в заявку на КП", toast_rfq_copied: "Текст заявки скопирован", toast_mail_open: "Открываем почтовый клиент...", toast_fill: "Заполните обязательные поля"
+            },
+            en: {
+                header_sub: "«Azellus Prima» LLC",
+                comp_short: "«Azellus Prima» LLC",
+                comp_full: "«Azellus Prima» Limited Liability Company",
+                comp_director: "Umida Bakhtiyarovna Inamshaeva",
+                comp_addr: "Kyrgyz Republic, Bishkek, Sverdlovsky district, st. Suyumbaeva 142/2",
+                nav_directions: "Activities", nav_brands: "Brands", nav_catalog: "Catalog ({count})", nav_sn: "S/N Lookup", nav_contacts: "Legal & Contacts",
+                header_hours: "Mon–Fri 09:00–18:00 (KG)", btn_rfq: "RFQ Cart",
+                hero_badge: "«Azellus Prima» LLC • B2B Wholesale Supply",
+                hero_title: "Marine Engines, Spare Parts, Oils & Navigation Equipment",
+                hero_desc: "Wholesale supply of genuine & OEM Caterpillar, Deutz, MAN, MTU components, marine lubricants, Furuno/Simrad navigation electronics, and auxiliary vessel equipment.",
+                search_ph: "Search by brand, model or name (C18, Furuno, turbocharger)...",
+                btn_find: "Search Catalog", btn_open_cat: "Browse Catalog ({count})", btn_sn_hero: "Find by Engine S/N",
+                hero_card_live: "B2B Supply", stat_items: "Catalog Items", stat_langs: "Languages: RU/KZ/KG/EN/ZH",
+                hero_pt1: "CAT, Deutz, MAN, MTU Engines", hero_pt2: "Furuno, Simrad, Raymarine, Sailor Nav", hero_pt3: "Mobilgard, Shell, Castrol, CAT Oils", hero_pt4: "Alfa Laval Separators, ZF Gearboxes",
+                dir_kicker: "Company Profile", dir_title: "Core Business Directions",
+                dir_sub: "Wholesale trade of machinery, equipment, engines, spare parts, marine navigation and auxiliary equipment.",
+                dir1_t: "Marine Engines & Gensets", dir1_d: "Main propulsion and auxiliary power units by CAT, Deutz, MAN, and MTU.",
+                dir2_t: "Genuine & OEM Spare Parts", dir2_d: "Injectors, pumps, turbos, cylinder kits, gaskets, filters, and sea water pumps.",
+                dir3_t: "Marine Oils & Coolants", dir3_d: "Drum and pail supply of Mobilgard, Shell Gadinia/Argina, Castrol, CAT DEO.",
+                dir4_t: "Navigation & Vessel Systems", dir4_d: "Radars, GPS, AIS, GMDSS, Alfa Laval separators, ZF & Twin Disc gearboxes.",
+                brands_kicker: "Filter by Manufacturer", brands_title: "Key Brands", brands_hint: "Click any brand card to jump straight to its catalog items.",
+                brand_oils: "Marine Oils", brand_nav: "Nav & Aux",
+                cat_kicker: "Interactive B2B Catalog", cat_title: "Product Catalog", lbl_cat: "Category:", lbl_brand: "Brand:", btn_reset: "Reset filters",
+                cat_all: "All", cat_engines: "Engines", cat_parts: "Spare Parts", cat_oils: "Oils", cat_navigation: "Navigation", cat_auxiliary: "Auxiliary",
+                br_all: "All", br_oils: "Oils", br_nav: "Nav & Aux",
+                in_stock: "In Stock", on_order: "On Order", add_rfq: "+ Add to RFQ", price_req: "Price on RFQ",
+                show_more: "Show More (+12)", show_all: "Show All", showing: "Showing", of: "of",
+                empty_t: "No items found", empty_d: "Send us your OEM part number or engine S/N — we will source and supply it on order.", btn_show_all_cat: "Show Full Catalog", btn_go_sn: "Request by S/N",
+                sn_kicker: "Engineering Selection", sn_title: "Find Parts by Engine Serial Number (S/N)",
+                sn_desc: "Enter your engine brand, model, and serial number (e.g., CAT C18 or MTU 12V 4000). Our engineers will verify OEM compatibility and prepare a formal quotation.",
+                sn_s1: "Exact identification via engine nameplate (S/N)", sn_s2: "Stock verification & latest OEM supersessions", sn_s3: "Instant submission via WhatsApp or sales desk",
+                sn_form_t: "Engine S/N Inquiry Form", sn_lbl_brand: "Brand *", sn_lbl_model: "Engine Model & S/N *", sn_lbl_parts: "Required Parts / OEM Numbers *",
+                ph_name_comp: "Name & Company *", ph_contact: "Phone / Email *", btn_sn_email: "Send via Email", btn_send_wa: "Send via WhatsApp",
+                req_kicker: "Official Information", req_title: "Legal Requisites & Contacts", req_card: "Corporate Legal Card", btn_copy_req: "Copy Requisites",
+                req_lbl_full: "Full Legal Name", req_lbl_dir: "General Director", req_lbl_ids: "INN / OKPO / Reg. No.", req_lbl_addr: "Legal Address", req_lbl_act: "Main Activity",
+                contact_sales: "Wholesale Sales Dept.", btn_call: "Call Now", office_t: "Bishkek Office",
+                drawer_t: "RFQ Cart", ph_name: "Your Name *", ph_comp: "Company", ph_comment: "Comment / Delivery City",
+                btn_wa_short: "WhatsApp", btn_email_short: "Email", btn_copy_rfq: "Copy RFQ Text",
+                drawer_empty_t: "RFQ Cart is Empty", drawer_empty_d: "Add items from the catalog to request a wholesale quotation.",
+                price_lead: "Price & lead time on request", oem_by_sn: "By engine S/N", rights: "All rights reserved.",
+                toast_oem: "OEM copied: ", toast_req: "Requisites copied to clipboard", toast_added: "Added to RFQ Cart", toast_rfq_copied: "RFQ text copied", toast_mail_open: "Opening email client...", toast_fill: "Please fill required fields"
+            },
+            kz: {
+                header_sub: "«Азеллус Прима» ЖШҚ",
+                comp_short: "«Азеллус Прима» ЖШҚ",
+                comp_full: "«Азеллус Прима» жауапкершілігі шектеулі қоғамы",
+                comp_director: "Инамшаева Умида Бахтиярқызы",
+                comp_addr: "Қырғыз Республикасы, Бішкек қ., Свердлов ауданы, Сүйімбаев көш., 142/2",
+                nav_directions: "Бағыттар", nav_brands: "Брендтер", nav_catalog: "Каталог ({count})", nav_sn: "S/N іріктеу", nav_contacts: "Деректемелер",
+                header_hours: "Дс–Жм 09:00–18:00 (KG)", btn_rfq: "КҰ өтінімі",
+                hero_badge: "«Азеллус Прима» ЖШҚ • B2B Көтерме жеткізу",
+                hero_title: "Кеме қозғалтқыштары, қосалқы бөлшектер, майлар және навигация",
+                hero_desc: "Caterpillar, Deutz, MAN, MTU түпнұсқа және OEM бөлшектерін, кеме майларын, Furuno/Simrad навигациясын және қосалқы жабдықтарды теңіз және өзен флотына көтерме жеткізу.",
+                search_ph: "Бренд, модель немесе атауы бойынша іздеу (C18, Furuno, турбокомпрессор)...",
+                btn_find: "Каталогтан табу", btn_open_cat: "Каталогты ашу ({count})", btn_sn_hero: "S/N бойынша іріктеу",
+                hero_card_live: "B2B Жабдықтау", stat_items: "Каталогтағы тауар", stat_langs: "5 тіл: RU/KZ/KG/EN/ZH",
+                hero_pt1: "CAT, Deutz, MAN, MTU қозғалтқыштары", hero_pt2: "Furuno, Simrad, Raymarine, Sailor навигациясы", hero_pt3: "Mobilgard, Shell, Castrol, CAT майлары", hero_pt4: "Alfa Laval сепараторлары, ZF редукторлары",
+                dir_kicker: "Қызмет профилі", dir_title: "Жеткізу бағыттары",
+                dir_sub: "Машиналарды, жабдықтарды, қозғалтқыштарды, қосалқы бөлшектерді, кеме навигациялық және қосалқы жабдықтарды көтерме сату.",
+                dir1_t: "Кеме қозғалтқыштары мен ДГ", dir1_d: "CAT, Deutz, MAN, MTU негізгі және қосалқы күштік қондырғылары.",
+                dir2_t: "OEM / Түпнұсқа бөлшектер", dir2_d: "Форсункалар, ТНВД, турбиналар, ЦПТ, төсемдер, сүзгілер және су сорғылары.",
+                dir3_t: "Кеме майлары мен сұйықтықтар", dir3_d: "Mobilgard, Shell Gadinia/Argina, Castrol, CAT DEO бөшке және канистр жеткізілімі.",
+                dir4_t: "Навигация және кеме жүйелері", dir4_d: "Радарлар, GPS, АИС, ГМССБ, Alfa Laval сепараторлары, ZF және Twin Disc.",
+                brands_kicker: "Өндіруші бойынша сүзгі", brands_title: "Негізгі брендтер", brands_hint: "Каталогтағы тауарларға өту үшін брендті басыңыз.",
+                brand_oils: "Майлар", brand_nav: "Навигация / Қос.",
+                cat_kicker: "Интерактивті B2B каталог", cat_title: "Өнім каталогы", lbl_cat: "Санат:", lbl_brand: "Бренд:", btn_reset: "Сүзгіні тазарту",
+                cat_all: "Барлығы", cat_engines: "Қозғалтқыштар", cat_parts: "Бөлшектер", cat_oils: "Майлар", cat_navigation: "Навигация", cat_auxiliary: "Қосалқы жабдық",
+                br_all: "Барлығы", br_oils: "Майлар", br_nav: "Навигация және Қос.",
+                in_stock: "Қоймада бар", on_order: "Тапсырыспен", add_rfq: "+ КҰ өтініміне", price_req: "Бағасы сұраныс бойынша",
+                show_more: "Тағы көрсету (+12)", show_all: "Барлығын көрсету", showing: "Көрсетілді:", of: "/",
+                empty_t: "Ештеңе табылмады", empty_d: "OEM нөмірін немесе қозғалтқыштың S/N жіберіңіз — біз тапсырыспен тауып жеткіземіз.", btn_show_all_cat: "Толық каталогты көрсету", btn_go_sn: "S/N сұранысы",
+                sn_kicker: "Инженерлік іріктеу", sn_title: "Қозғалтқыштың сериялық нөмірі (S/N) бойынша іріктеу",
+                sn_desc: "Қозғалтқыштың брендін, моделін және сериялық нөмірін көрсетіңіз (мысалы, CAT C18 немесе MTU 12V 4000). Біз түпнұсқа каталог бойынша тексеріп, ресми КҰ дайындаймыз.",
+                sn_s1: "Қозғалтқыш тақтайшасы (S/N) бойынша дәл анықтау", sn_s2: "Қоймадағы қалдық пен OEM ауыстыруларды тексеру", sn_s3: "WhatsApp немесе сату бөліміне жедел жіберу",
+                sn_form_t: "S/N бойынша сұраныс нысаны", sn_lbl_brand: "Бренд *", sn_lbl_model: "Қозғалтқыш моделі және S/N *", sn_lbl_parts: "Қажетті бөлшектер / OEM нөмірлері *",
+                ph_name_comp: "Аты-жөні және Компания *", ph_contact: "Телефон / Email *", btn_sn_email: "Email арқылы жіберу", btn_send_wa: "WhatsApp арқылы жіберу",
+                req_kicker: "Ресми ақпарат", req_title: "Деректемелер мен байланыс", req_card: "Компания картасы", btn_copy_req: "Деректемелерді көшіру",
+                req_lbl_full: "Толық атауы", req_lbl_dir: "Бас директор", req_lbl_ids: "ЖСН(ИНН) / ОКПО / Тірк. №", req_lbl_addr: "Заңды мекенжайы", req_lbl_act: "Негізгі қызметі",
+                contact_sales: "Көтерме сату бөлімі", btn_call: "Қоңырау шалу", office_t: "Бішкектегі кеңсе",
+                drawer_t: "КҰ өтінімі (RFQ)", ph_name: "Атыңыз *", ph_comp: "Компания", ph_comment: "Түсініктеме / жеткізу қаласы",
+                btn_wa_short: "WhatsApp", btn_email_short: "Email", btn_copy_rfq: "Өтінім мәтінін көшіру",
+                drawer_empty_t: "Өтінім бос", drawer_empty_d: "Бағасын есептеу үшін каталогтан қажетті тауарларды қосыңыз.",
+                price_lead: "Бағасы мен мерзімі сұраныс бойынша", oem_by_sn: "Қозғалтқыш S/N бойынша", rights: "Барлық құқықтар қорғалған.",
+                toast_oem: "OEM көшірілді: ", toast_req: "Деректемелер көшірілді", toast_added: "КҰ өтініміне қосылды", toast_rfq_copied: "Өтінім мәтіні көшірілді", toast_mail_open: "Пошта клиенті ашылуда...", toast_fill: "Міндетті өрістерді толтырыңыз"
+            },
+            kg: {
+                header_sub: "ЖЧК «Азеллус Прима»",
+                comp_short: "ЖЧК «Азеллус Прима»",
+                comp_full: "«Азеллус Прима» жоопкерчилиги чектелген коому",
+                comp_director: "Инамшаева Умида Бахтияровна",
+                comp_addr: "Кыргыз Республикасы, Бишкек ш., Свердлов району, Суюмбаев көч., 142/2",
+                nav_directions: "Багыттар", nav_brands: "Бренддер", nav_catalog: "Каталог ({count})", nav_sn: "S/N боюнча тандоо", nav_contacts: "Реквизиттер",
+                header_hours: "Дш–Жм 09:00–18:00 (KG)", btn_rfq: "КС өтүнмөсү",
+                hero_badge: "ЖЧК «Азеллус Прима» • B2B дүң жеткирүү",
+                hero_title: "Кеме кыймылдаткычтары, запастык бөлүктөр, майлар жана навигациялык жабдуулар",
+                hero_desc: "Caterpillar, Deutz, MAN, MTU оригинал жана OEM тетиктерин, кеме майларын, Furuno/Simrad навигациялык системаларын жана көмөкчү жабдууларды деңиз жана дарыя флоту үчүн дүңүнөн жеткирүү.",
+                search_ph: "Бренд, модель же аталышы боюнча издөө (C18, Furuno, турбокомпрессор)...",
+                btn_find: "Каталогдон табуу", btn_open_cat: "Каталогду ачуу ({count})", btn_sn_hero: "Кыймылдаткычтын S/N боюнча тандоо",
+                hero_card_live: "B2B камсыздоо", stat_items: "Каталогдогу позиция", stat_langs: "Тил: RU/KZ/KG/EN/ZH",
+                hero_pt1: "CAT, Deutz, MAN, MTU кыймылдаткычтары", hero_pt2: "Furuno, Simrad, Raymarine, Sailor навигациясы", hero_pt3: "Mobilgard, Shell, Castrol, CAT майлары", hero_pt4: "Alfa Laval сепараторлору, ZF редукторлору",
+                dir_kicker: "Ишмердүүлүк профили", dir_title: "Жеткирүү багыттары",
+                dir_sub: "Машиналарды, жабдууларды, кыймылдаткычтарды, запастык бөлүктөрдү, кеме навигациялык жана көмөкчү жабдууларын дүң сатуу.",
+                dir1_t: "Кеме кыймылдаткычтары жана ДГ", dir1_d: "CAT, Deutz, MAN, MTU башкы жана көмөкчү күч орнотмолору.",
+                dir2_t: "OEM / оригинал запастык бөлүктөр", dir2_d: "Форсункалар, күйүүчү май насостору, турбиналар, поршень топтору, төшөмөлөр, чыпкалар жана деңиз суусунун насостору.",
+                dir3_t: "Кеме майлары жана муздатуучу суюктуктар", dir3_d: "Mobilgard, Shell Gadinia/Argina, Castrol, CAT DEO майларын бочка жана канистр менен жеткирүү.",
+                dir4_t: "Навигация жана кеме системалары", dir4_d: "Радарлар, GPS, АИС, ГМССБ, Alfa Laval сепараторлору, ZF жана Twin Disc редукторлору.",
+                brands_kicker: "Өндүрүүчү боюнча чыпка", brands_title: "Негизги бренддер", brands_hint: "Каталогдогу позицияларына өтүү үчүн брендди басыңыз.",
+                brand_oils: "Майлар", brand_nav: "Навигация / Көмөкчү",
+                cat_kicker: "Интерактивдүү B2B каталог", cat_title: "Продукция каталогу", lbl_cat: "Категория:", lbl_brand: "Бренд:", btn_reset: "Чыпкаларды тазалоо",
+                cat_all: "Баары", cat_engines: "Кыймылдаткычтар", cat_parts: "Запастык бөлүктөр", cat_oils: "Майлар", cat_navigation: "Навигация", cat_auxiliary: "Көмөкчү жабдуулар",
+                br_all: "Баары", br_oils: "Майлар", br_nav: "Навигация жана көмөкчү",
+                in_stock: "Кампада бар", on_order: "Буйрутма менен", add_rfq: "+ КС өтүнмөсүнө", price_req: "Баасы суроо боюнча",
+                show_more: "Дагы көрсөтүү (+12)", show_all: "Баарын көрсөтүү", showing: "Көрсөтүлдү:", of: "/",
+                empty_t: "Эч нерсе табылган жок", empty_d: "Бизге OEM номерин же кыймылдаткычтын S/N жөнөтүңүз — керектүү позицияны буйрутма менен таап жеткиребиз.", btn_show_all_cat: "Толук каталогду көрсөтүү", btn_go_sn: "S/N боюнча суроо",
+                sn_kicker: "Инженердик тандоо", sn_title: "Сериялык номер (S/N) боюнча запастык бөлүктөрдү тандоо",
+                sn_desc: "Кыймылдаткычтын брендин, моделин жана сериялык номерин көрсөтүңүз (мисалы, CAT C18 же MTU 12V 4000). Биз тетиктерди оригинал каталогдор боюнча текшерип, расмий КС даярдайбыз.",
+                sn_s1: "Кыймылдаткычтын шильдиги (S/N) боюнча так аныктоо", sn_s2: "Кампада бар-жогун жана актуалдуу OEM алмаштырууларды текшерүү", sn_s3: "Өтүнмөнү WhatsApp же сатуу бөлүмүнө дароо жөнөтүү",
+                sn_form_t: "S/N боюнча тандоо формасы", sn_lbl_brand: "Бренд *", sn_lbl_model: "Кыймылдаткычтын модели жана S/N *", sn_lbl_parts: "Керектүү запастык бөлүктөр / артикулдар *",
+                ph_name_comp: "Аты-жөнү жана компания *", ph_contact: "Телефон / Email *", btn_sn_email: "Email аркылуу жөнөтүү", btn_send_wa: "WhatsApp аркылуу жөнөтүү",
+                req_kicker: "Юридикалык маалымат", req_title: "Реквизиттер жана байланыш", req_card: "Компаниянын карточкасы", btn_copy_req: "Реквизиттерди көчүрүү",
+                req_lbl_full: "Толук аталышы", req_lbl_dir: "Башкы директор", req_lbl_ids: "ИНН / ОКПО / Каттоо №", req_lbl_addr: "Юридикалык дареги", req_lbl_act: "Негизги ишмердүүлүгү",
+                contact_sales: "Дүң сатуу бөлүмү", btn_call: "Чалуу", office_t: "Бишкектеги кеңсе",
+                drawer_t: "КС өтүнмөсү (RFQ)", ph_name: "Атыңыз *", ph_comp: "Компания", ph_comment: "Комментарий / жеткирүү шаары",
+                btn_wa_short: "WhatsApp", btn_email_short: "Email", btn_copy_rfq: "Өтүнмөнүн текстин көчүрүү",
+                drawer_empty_t: "Өтүнмө бош", drawer_empty_d: "Баасын эсептөө үчүн каталогдон керектүү позицияларды кошуңуз.",
+                price_lead: "Баасы жана мөөнөтү суроо боюнча", oem_by_sn: "Кыймылдаткычтын S/N боюнча", rights: "Бардык укуктар корголгон.",
+                toast_oem: "OEM номери көчүрүлдү: ", toast_req: "Реквизиттер көчүрүлдү", toast_added: "КС өтүнмөсүнө кошулду", toast_rfq_copied: "Өтүнмөнүн тексти көчүрүлдү", toast_mail_open: "Почта кардары ачылууда...", toast_fill: "Милдеттүү талааларды толтуруңуз"
+            },
+zh: {
+                header_sub: "«Azellus Prima» 有限责任公司",
+                comp_short: "«Azellus Prima» 有限责任公司 (ОсОО «Азеллус Прима»)",
+                comp_full: "«Azellus Prima» 有限责任公司 (ОсОО «Азеллус Прима»)",
+                comp_director: "乌米达·巴赫季亚罗夫娜·伊纳姆沙耶娃 (Inamshaeva Umida Bakhtiyarovna)",
+                comp_addr: "吉尔吉斯共和国，比什凯克市，斯维尔德洛夫斯克区，苏云巴耶夫街 142/2 号",
+                nav_directions: "主营业务", nav_brands: "合作品牌", nav_catalog: "产品目录 ({count})", nav_sn: "序列号选型", nav_contacts: "公司资质与联系",
+                header_hours: "周一至周五 09:00–18:00 (KG)", btn_rfq: "询价单",
+                hero_badge: "«Azellus Prima» 有限责任公司 • B2B 批发供应",
+                hero_title: "船用发动机、原厂备件、船用润滑油及通导设备批发",
+                hero_desc: "专业批发供应卡特彼勒 (Caterpillar)、道依茨 (Deutz)、曼恩 (MAN)、MTU 原厂及 OEM 船用发动机与配件、船用润滑油、古野/西姆拉德导航设备及船舶辅助设备。",
+                search_ph: "按品牌、型号或名称搜索 (C18, Furuno, 涡轮增压器)...",
+                btn_find: "搜索目录", btn_open_cat: "浏览产品目录 ({count})", btn_sn_hero: "按发动机序列号选型",
+                hero_card_live: "B2B 供应链", stat_items: "目录产品数量", stat_langs: "支持俄/哈/吉/英/中五语",
+                hero_pt1: "CAT、Deutz、MAN、MTU 船用主机", hero_pt2: "Furuno、Simrad、Raymarine、Sailor 通导", hero_pt3: "Mobilgard、Shell、Castrol、CAT 润滑油", hero_pt4: "Alfa Laval 分油机、ZF 齿轮箱",
+                dir_kicker: "公司简介", dir_title: "主营业务方向",
+                dir_sub: "批发贸易：机械设备、工业及船用发动机、零配件、船舶导航及辅助设备。",
+                dir1_t: "船用发动机与发电机组", dir1_d: "供应 CAT、Deutz、MAN、MTU 船用主推进机及辅助柴油发电机组。",
+                dir2_t: "原厂及 OEM 发动机备件", dir2_d: "喷油器、高压油泵、增压器、缸套活塞组、垫片包、滤清器及海水泵。",
+                dir3_t: "船用润滑油与冷却液", dir3_d: "桶装及小包装供应 Mobilgard、Shell Gadinia/Argina、Castrol 及 CAT DEO。",
+                dir4_t: "船舶通导与辅助系统", dir4_d: "船用雷达、GPS、AIS、GMDSS、阿法拉伐分油机、ZF 及 Twin Disc 齿轮箱。",
+                brands_kicker: "按品牌筛选", brands_title: "核心品牌", brands_hint: "点击品牌卡片即可快速筛选对应目录产品。",
+                brand_oils: "船用油品", brand_nav: "通导与辅机",
+                cat_kicker: "交互式 B2B 目录", cat_title: "产品目录", lbl_cat: "产品分类：", lbl_brand: "品牌：", btn_reset: "重置筛选",
+                cat_all: "全部", cat_engines: "发动机", cat_parts: "发动机备件", cat_oils: "船用润滑油", cat_navigation: "通导设备", cat_auxiliary: "辅助与游艇设备",
+                br_all: "全部", br_oils: "润滑油", br_nav: "通导与辅机",
+                in_stock: "现货供应", on_order: "订货", add_rfq: "+ 加入询价单", price_req: "询价报价",
+                show_more: "加载更多 (+12)", show_all: "显示全部", showing: "当前显示", of: "共",
+                empty_t: "未找到匹配产品", empty_d: "请发送 OEM 零件号或发动机序列号 (S/N)，我们将通过原厂目录为您精准报价。", btn_show_all_cat: "显示全部目录", btn_go_sn: "序列号询价",
+                sn_kicker: "精准工程选型", sn_title: "按发动机序列号 (S/N) 选配零件",
+                sn_desc: "请输入发动机品牌、型号及铭牌序列号（如 CAT C18 或 MTU 12V 4000），我们的工程师将核对原厂目录并提供正式批发报价。",
+                sn_s1: "通过发动机铭牌序列号 (S/N) 精准匹配", sn_s2: "核实库存状态及原厂最新替代件号", sn_s3: "支持一键发送至 WhatsApp 或销售部门",
+                sn_form_t: "序列号 (S/N) 询价表", sn_lbl_brand: "品牌 *", sn_lbl_model: "发动机型号及序列号 (S/N) *", sn_lbl_parts: "所需配件清单 / OEM 件号 *",
+                ph_name_comp: "姓名及公司名称 *", ph_contact: "电话 / 电子邮箱 *", btn_sn_email: "通过邮件发送", btn_send_wa: "通过 WhatsApp 发送",
+                req_kicker: "官方注册信息", req_title: "公司资质与联系方式", req_card: "企业法定信息", btn_copy_req: "复制公司资质",
+                req_lbl_full: "公司全称", req_lbl_dir: "总经理", req_lbl_ids: "税号 / 机构代码 / 注册号", req_lbl_addr: "注册地址", req_lbl_act: "主营业务",
+                contact_sales: "批发销售部", btn_call: "拨打电话", office_t: "比什凯克总部",
+                drawer_t: "询价单 (RFQ)", ph_name: "您的姓名 *", ph_comp: "公司名称", ph_comment: "备注 / 目的地城市",
+                btn_wa_short: "WhatsApp", btn_email_short: "发送邮件", btn_copy_rfq: "复制询价单内容",
+                drawer_empty_t: "询价单为空", drawer_empty_d: "请从产品目录中添加需要报价的设备或配件。",
+                price_lead: "价格及交期请询价", oem_by_sn: "按序列号选配", rights: "版权所有。",
+                toast_oem: "已复制 OEM 件号: ", toast_req: "公司资质已复制到剪贴板", toast_added: "已加入询价单", toast_rfq_copied: "询价单内容已复制", toast_mail_open: "正在打开邮件客户端...", toast_fill: "请填写必填项"
+            }
+        };
+
+        // ==================== 2. CATALOG DATA ====================
+        // Model names and figures in brackets were checked against manufacturers' published data.
+        // No part numbers are shown: parts are matched by engine serial number (S/N).
+        const products = [];
+
+        // Spare parts: [key, art, ru, en, kz, zh, subRu, subEn, subKz, subZh]
+        const partTypes = [
+            ['oil-filter', 'filter', 'Масляный фильтр', 'Oil Filter', 'Май сүзгісі', '机油滤清器', 'Плановое ТО двигателя', 'Scheduled engine service', 'Қозғалтқыштың жоспарлы ТҚ', '发动机定期保养件'],
+            ['fuel-filter', 'filter', 'Топливный фильтр', 'Fuel Filter', 'Отын сүзгісі', '燃油滤清器', 'Тонкая очистка топлива • Плановое ТО', 'Fine fuel filtration • Scheduled service', 'Отынды жұқа тазарту • Жоспарлы ТҚ', '燃油精滤 • 定期保养件'],
+            ['air-filter', 'filter', 'Воздушный фильтр', 'Air Filter Element', 'Ауа сүзгісі', '空气滤清器', 'Фильтрующий элемент впуска', 'Intake air filter element', 'Енгізу жүйесінің сүзгі элементі', '进气滤芯'],
+            ['fuel-separator', 'filter', 'Фильтр-сепаратор топлива', 'Fuel Water Separator', 'Отын сепаратор-сүзгісі', '油水分离器滤芯', 'Отделение воды из топлива', 'Removes water from fuel', 'Отыннан суды бөледі', '分离燃油中的水分'],
+            ['coolant-filter', 'filter', 'Фильтр охлаждающей жидкости', 'Coolant Filter', 'Салқындатқыш сұйықтық сүзгісі', '冷却液滤清器', 'Защита контура охлаждения', 'Cooling circuit protection', 'Салқындату контурын қорғау', '保护冷却回路'],
+            ['piston', 'piston', 'Поршень в сборе', 'Piston Assembly', 'Поршень жиынтықта', '活塞总成', 'С пальцем и стопорными кольцами', 'With pin & circlips', 'Саусағы және тежегіш сақиналарымен', '含活塞销及卡簧'],
+            ['piston-rings', 'rings', 'Комплект поршневых колец', 'Piston Ring Set', 'Поршень сақиналарының жиынтығы', '活塞环组', 'Комплект на один цилиндр', 'Set for one cylinder', 'Бір цилиндрге арналған жиынтық', '单缸用量'],
+            ['cylinder-liner', 'liner', 'Гильза цилиндра', 'Cylinder Liner', 'Цилиндр гильзасы', '气缸套', 'С уплотнительными кольцами', 'With sealing rings', 'Тығыздағыш сақиналармен', '配密封圈'],
+            ['connecting-rod', 'piston', 'Шатун', 'Connecting Rod', 'Бұлғақ', '连杆', 'В сборе с болтами', 'Complete with bolts', 'Болттарымен жиынтықта', '含连杆螺栓'],
+            ['bearings', 'bearing', 'Вкладыши коренные и шатунные', 'Main & Con-Rod Bearing Set', 'Түбірлік және бұлғақ ішпектері', '主轴瓦及连杆瓦', 'Стандартный и ремонтные размеры', 'Standard & undersize', 'Стандартты және жөндеу өлшемдері', '标准及加大尺寸'],
+            ['crankshaft', 'shaft', 'Коленчатый вал', 'Crankshaft', 'Иінді білік', '曲轴', 'Новый или восстановленный', 'New or reconditioned', 'Жаңа немесе қалпына келтірілген', '全新或修复件'],
+            ['camshaft', 'shaft', 'Распределительный вал', 'Camshaft', 'Тарату білігі', '凸轮轴', 'С толкателями по запросу', 'Tappets on request', 'Итергіштер сұраныс бойынша', '挺柱可按需配套'],
+            ['cylinder-head', 'valve', 'Головка блока цилиндров', 'Cylinder Head', 'Цилиндрлер блогының басы', '气缸盖', 'В сборе с клапанами', 'Complete with valves', 'Клапандарымен жиынтықта', '含气门总成'],
+            ['valves', 'valve', 'Клапаны впускные и выпускные', 'Intake & Exhaust Valves', 'Енгізу және шығару клапандары', '进排气门', 'С сёдлами и направляющими', 'With seats & guides', 'Ершіктері мен бағыттағыштарымен', '含气门座及导管'],
+            ['head-gasket', 'gasket', 'Прокладка ГБЦ', 'Cylinder Head Gasket', 'Цилиндр басының төсемі', '气缸垫', 'Для переборки головки блока', 'For cylinder head overhaul', 'Цилиндр басын жөндеуге арналған', '缸盖大修用'],
+            ['gasket-set', 'gasket', 'Комплект прокладок двигателя', 'Engine Gasket Set', 'Қозғалтқыш төсемдерінің жиынтығы', '发动机垫片包', 'Полный набор для капремонта', 'Full overhaul set', 'Күрделі жөндеуге арналған толық жиынтық', '大修全套垫片'],
+            ['valve-cover-gasket', 'gasket', 'Прокладка клапанной крышки', 'Valve Cover Gasket', 'Клапан қақпағының төсемі', '气门室盖垫', 'Расходная деталь', 'Service part', 'Шығын бөлшегі', '易损件'],
+            ['crank-seal', 'rings', 'Сальники коленвала', 'Crankshaft Seal Kit', 'Иінді білік тығыздағыштары', '曲轴油封', 'Передний и задний', 'Front & rear', 'Алдыңғы және артқы', '前后油封'],
+            ['injector', 'injector', 'Топливная форсунка', 'Fuel Injector', 'Отын форсункасы', '喷油器', 'Новая или восстановленная', 'New or remanufactured', 'Жаңа немесе қалпына келтірілген', '全新或再制造'],
+            ['injector-nozzle', 'injector', 'Распылитель форсунки', 'Injector Nozzle', 'Форсунка бүріккіші', '喷油嘴', 'Для ремонта форсунок', 'For injector repair', 'Форсункаларды жөндеуге арналған', '喷油器维修用'],
+            ['hp-fuel-pump', 'pump', 'Топливный насос высокого давления', 'High-Pressure Fuel Pump', 'Жоғары қысымды отын сорғысы', '高压油泵', 'ТНВД в сборе', 'Complete injection pump', 'ТНВД жиынтықта', '高压泵总成'],
+            ['fuel-transfer-pump', 'pump', 'Топливоподкачивающий насос', 'Fuel Transfer Pump', 'Отын айдау сорғысы', '输油泵', 'Низкое давление • Подача к ТНВД', 'Low pressure • Feeds injection pump', 'Төмен қысым • ТНВД-ға беру', '低压 • 向高压泵供油'],
+            ['oil-pump', 'pump', 'Масляный насос', 'Lube Oil Pump', 'Май сорғысы', '机油泵', 'Шестерённый, в сборе', 'Gear type, complete', 'Тісті, жиынтықта', '齿轮式 • 总成'],
+            ['coolant-pump', 'pump', 'Насос охлаждающей жидкости', 'Fresh Water Coolant Pump', 'Салқындатқыш сұйықтық сорғысы', '淡水冷却泵', 'Внутренний контур охлаждения', 'Closed cooling circuit', 'Ішкі салқындату контуры', '内循环冷却回路'],
+            ['sea-water-pump', 'pump', 'Насос забортной воды', 'Sea Water Pump', 'Теңіз суы сорғысы', '海水泵', 'Внешний контур охлаждения', 'Raw water cooling circuit', 'Сыртқы салқындату контуры', '外循环冷却回路'],
+            ['impeller', 'impeller', 'Крыльчатка насоса забортной воды', 'Sea Water Pump Impeller', 'Теңіз суы сорғысының қалақшасы', '海水泵叶轮', 'Расходная деталь • Замена при ТО', 'Wear part • Replace at service', 'Шығын бөлшегі • ТҚ кезінде ауыстыру', '易损件 • 保养时更换'],
+            ['thermostat', 'valve', 'Термостат', 'Thermostat', 'Термостат', '节温器', 'С уплотнительным кольцом', 'With sealing ring', 'Тығыздағыш сақинамен', '配密封圈'],
+            ['heat-exchanger', 'cooler', 'Теплообменник', 'Heat Exchanger', 'Жылу алмастырғыш', '热交换器', 'Трубный пучок • Забортная вода', 'Tube bundle • Sea water side', 'Түтік шоғыры • Теңіз суы', '管束式 • 海水侧'],
+            ['charge-air-cooler', 'cooler', 'Охладитель наддувочного воздуха', 'Charge Air Cooler', 'Үрлеу ауасының салқындатқышы', '中冷器', 'Сердцевина интеркулера', 'Intercooler core', 'Интеркулер өзегі', '中冷器芯体'],
+            ['oil-cooler', 'cooler', 'Масляный охладитель', 'Oil Cooler', 'Май салқындатқышы', '机油冷却器', 'Охлаждение моторного масла', 'Engine oil cooling', 'Қозғалтқыш майын салқындату', '发动机机油冷却'],
+            ['hose-kit', 'bellows', 'Комплект патрубков охлаждения', 'Coolant Hose Kit', 'Салқындату келтеқұбырларының жиынтығы', '冷却软管套件', 'Силиконовые и армированные', 'Silicone & reinforced', 'Силиконды және арматураланған', '硅胶及加强型'],
+            ['turbocharger', 'turbo', 'Турбокомпрессор', 'Turbocharger', 'Турбокомпрессор', '涡轮增压器', 'В сборе • Новый или восстановленный', 'Complete • New or remanufactured', 'Жиынтықта • Жаңа немесе қалпына келтірілген', '总成 • 全新或再制造'],
+            ['turbo-repair-kit', 'turbo', 'Ремкомплект турбокомпрессора', 'Turbocharger Repair Kit', 'Турбокомпрессор жөндеу жиынтығы', '增压器修理包', 'Подшипники и уплотнения', 'Bearings & seals', 'Мойынтіректер мен тығыздағыштар', '轴承及密封件'],
+            ['exhaust-manifold', 'bellows', 'Выпускной коллектор', 'Exhaust Manifold', 'Шығару коллекторы', '排气歧管', 'Судовое исполнение', 'Marine version', 'Кемелік орындалу', '船用型'],
+            ['exhaust-bellows', 'bellows', 'Компенсатор выпускной', 'Exhaust Bellows', 'Шығару компенсаторы', '排气波纹管', 'Нержавеющая сталь', 'Stainless steel', 'Тот баспайтын болат', '不锈钢材质'],
+            ['starter', 'electric', 'Стартер 24 В', 'Starter Motor 24V', 'Стартер 24 В', '起动机 24V', 'Электрический, судовое исполнение', 'Electric, marine version', 'Электрлік, кемелік орындалу', '电起动 • 船用型'],
+            ['alternator', 'electric', 'Генератор зарядный 24 В', 'Alternator 24V', 'Зарядтау генераторы 24 В', '充电发电机 24V', 'Зарядка бортовых АКБ', 'Battery charging', 'Борттық АКБ зарядтау', '船载蓄电池充电'],
+            ['drive-belt', 'belt', 'Приводной ремень', 'Drive Belt', 'Жетек белдігі', '传动皮带', 'Привод генератора и помпы', 'Alternator & pump drive', 'Генератор мен сорғы жетегі', '发电机及水泵驱动'],
+            ['belt-tensioner', 'belt', 'Натяжитель ремня', 'Belt Tensioner', 'Белдік кергіші', '皮带张紧器', 'С роликом в сборе', 'Complete with pulley', 'Ролигімен жиынтықта', '含张紧轮总成'],
+            ['sensor', 'sensor', 'Датчик давления / температуры', 'Pressure / Temperature Sensor', 'Қысым / температура датчигі', '压力/温度传感器', 'Масло, топливо, охлаждающая жидкость', 'Oil, fuel, coolant', 'Май, отын, салқындатқыш сұйықтық', '机油、燃油、冷却液'],
+            ['wiring-harness', 'sensor', 'Жгут проводов двигателя', 'Engine Wiring Harness', 'Қозғалтқыш сым бұрауы', '发动机线束', 'Подбор по серийному номеру', 'Matched by serial number', 'Сериялық нөмір бойынша іріктеу', '按序列号匹配'],
+            ['control-unit', 'ecu', 'Блок управления двигателем', 'Engine Control Unit', 'Қозғалтқышты басқару блогы', '发动机控制单元', 'Программирование под S/N двигателя', 'Programmed to engine S/N', 'Қозғалтқыш S/N бойынша бағдарламалау', '按发动机序列号编程'],
+            ['vibration-damper', 'rings', 'Демпфер крутильных колебаний', 'Vibration Damper', 'Бұралу тербелістерінің демпфері', '扭振减振器', 'Коленчатый вал, передний конец', 'Crankshaft front end', 'Иінді біліктің алдыңғы ұшы', '曲轴前端'],
+            ['flexible-coupling', 'gearbox', 'Эластичная муфта', 'Flexible Coupling', 'Серпімді муфта', '弹性联轴器', 'Соединение двигателя с редуктором', 'Engine-to-gearbox connection', 'Қозғалтқыш пен редукторды қосу', '主机与齿轮箱连接'],
+            ['engine-mount', 'mount', 'Виброопора двигателя', 'Engine Mount', 'Қозғалтқыш діріл тірегі', '发动机减震支座', 'Резинометаллическая опора', 'Rubber-metal mount', 'Резеңке-металл тірек', '橡胶金属减震垫'],
+            ['zinc-anodes', 'anode', 'Цинковые аноды (комплект)', 'Zinc Anode Kit', 'Мырыш анодтар жиынтығы', '锌阳极套件', 'Защита от электрохимической коррозии', 'Galvanic corrosion protection', 'Электрхимиялық коррозиядан қорғау', '防电化学腐蚀']
+        ];
+        // Kyrgyz names and notes for the same parts: key -> [name, note]
+        const partTypesKg = {
+            'oil-filter': ['Май чыпкасы', 'Кыймылдаткычты пландуу тейлөө'],
+            'fuel-filter': ['Күйүүчү май чыпкасы', 'Күйүүчү майды майда тазалоо • Пландуу тейлөө'],
+            'air-filter': ['Аба чыпкасы', 'Аба киргизүү системасынын чыпкалоочу элементи'],
+            'fuel-separator': ['Күйүүчү майдын чыпка-сепаратору', 'Күйүүчү майдан сууну бөлөт'],
+            'coolant-filter': ['Муздатуучу суюктуктун чыпкасы', 'Муздатуу контурун коргоо'],
+            'piston': ['Поршень комплектте', 'Манжасы жана бекиткич шакекчелери менен'],
+            'piston-rings': ['Поршень шакекчелеринин комплекти', 'Бир цилиндрге комплект'],
+            'cylinder-liner': ['Цилиндр гильзасы', 'Тыгыздоочу шакекчелери менен'],
+            'connecting-rod': ['Шатун', 'Болттору менен комплектте'],
+            'bearings': ['Түпкү жана шатун вкладыштары', 'Стандарттык жана оңдоо өлчөмдөрү'],
+            'crankshaft': ['Муунактуу вал', 'Жаңы же калыбына келтирилген'],
+            'camshaft': ['Бөлүштүрүүчү вал', 'Түрткүчтөр суроо боюнча'],
+            'cylinder-head': ['Цилиндрлер блогунун башы', 'Клапандары менен комплектте'],
+            'valves': ['Киргизүүчү жана чыгаруучу клапандар', 'Ээрлери жана багыттоочулары менен'],
+            'head-gasket': ['Цилиндр башынын төшөмөсү', 'Блоктун башын оңдоо үчүн'],
+            'gasket-set': ['Кыймылдаткыч төшөмөлөрүнүн комплекти', 'Капиталдык оңдоо үчүн толук топтом'],
+            'valve-cover-gasket': ['Клапан капкагынын төшөмөсү', 'Чыгымдалуучу тетик'],
+            'crank-seal': ['Муунактуу валдын сальниктери', 'Алдыңкы жана арткы'],
+            'injector': ['Күйүүчү май форсункасы', 'Жаңы же калыбына келтирилген'],
+            'injector-nozzle': ['Форсунканын чачыраткычы', 'Форсункаларды оңдоо үчүн'],
+            'hp-fuel-pump': ['Жогорку басымдагы күйүүчү май насосу', 'Насос комплектте'],
+            'fuel-transfer-pump': ['Күйүүчү май сордуруучу насос', 'Төмөнкү басым • Жогорку басымдагы насоско берүү'],
+            'oil-pump': ['Май насосу', 'Тиштүү, комплектте'],
+            'coolant-pump': ['Муздатуучу суюктуктун насосу', 'Ички муздатуу контуру'],
+            'sea-water-pump': ['Деңиз суусунун насосу', 'Сырткы муздатуу контуру'],
+            'impeller': ['Деңиз суусу насосунун калакчасы', 'Чыгымдалуучу тетик • Тейлөөдө алмаштырылат'],
+            'thermostat': ['Термостат', 'Тыгыздоочу шакекчеси менен'],
+            'heat-exchanger': ['Жылуулук алмаштыргыч', 'Түтүкчөлөр тобу • Деңиз суусу'],
+            'charge-air-cooler': ['Үйлөтүлгөн абаны муздаткыч', 'Интеркулердин өзөгү'],
+            'oil-cooler': ['Май муздаткыч', 'Мотор майын муздатуу'],
+            'hose-kit': ['Муздатуу түтүктөрүнүн комплекти', 'Силикон жана арматураланган'],
+            'turbocharger': ['Турбокомпрессор', 'Комплектте • Жаңы же калыбына келтирилген'],
+            'turbo-repair-kit': ['Турбокомпрессордун оңдоо комплекти', 'Подшипниктер жана тыгыздагычтар'],
+            'exhaust-manifold': ['Чыгаруу коллектору', 'Кемелик аткарылыш'],
+            'exhaust-bellows': ['Чыгаруу компенсатору', 'Дат баспас болот'],
+            'starter': ['Стартер 24 В', 'Электрдик, кемелик аткарылыш'],
+            'alternator': ['Кубаттоочу генератор 24 В', 'Борттогу АКБны кубаттоо'],
+            'drive-belt': ['Жетек куру', 'Генератордун жана насостун жетеги'],
+            'belt-tensioner': ['Кур тарткыч', 'Ролиги менен комплектте'],
+            'sensor': ['Басым / температура датчиги', 'Май, күйүүчү май, муздатуучу суюктук'],
+            'wiring-harness': ['Кыймылдаткычтын зым түйүнү', 'Сериялык номер боюнча тандоо'],
+            'control-unit': ['Кыймылдаткычты башкаруу блогу', 'Кыймылдаткычтын S/N боюнча программалоо'],
+            'vibration-damper': ['Буралма термелүүлөрдүн демпфери', 'Муунактуу валдын алдыңкы учу'],
+            'flexible-coupling': ['Ийкемдүү муфта', 'Кыймылдаткычты редуктор менен туташтыруу'],
+            'engine-mount': ['Кыймылдаткычтын титирөө таянычы', 'Резина-металл таяныч'],
+            'zinc-anodes': ['Цинк аноддору (комплект)', 'Электрохимиялык коррозиядан коргоо']
+        };
+
+        const brandFits = {
+            'Caterpillar': ['C9.3', 'C18', 'C32', '3512C'],
+            'Deutz': ['BF6M 1013', 'BF6M 1015', 'TCD 2015', 'TBD 620'],
+            'MAN': ['D2862', 'D2868', 'D2876', 'D2842'],
+            'MTU': ['8V 2000', '12V 2000', '16V 2000', '12V 4000']
+        };
+
+        // Equipment type labels: [art, ru, en, kz, zh, kg]
+        const kinds = {
+            engine: ['engine', 'Судовой двигатель', 'Marine Engine', 'Кеме қозғалтқышы', '船用发动机', 'Кеме кыймылдаткычы'],
+            genset: ['engine', 'Судовой дизель-генератор', 'Marine Generator Set', 'Кеме дизель-генераторы', '船用发电机组', 'Кеме дизель-генератору'],
+            engoil: ['drum', 'Моторное масло', 'Engine Oil', 'Қозғалтқыш майы', '发动机油', 'Мотор майы'],
+            coolant: ['canister', 'Охлаждающая жидкость', 'Coolant', 'Салқындатқыш сұйықтық', '冷却液', 'Муздатуучу суюктук'],
+            hydoil: ['drum', 'Гидравлическое масло', 'Hydraulic Oil', 'Гидравликалық май', '液压油', 'Гидравликалык май'],
+            gearoil: ['drum', 'Редукторное масло', 'Gear Oil', 'Редуктор майы', '齿轮油', 'Редуктор майы'],
+            radar: ['radar', 'Судовой радар', 'Marine Radar', 'Кеме радары', '船用雷达', 'Кеме радары'],
+            ecdis: ['display', 'ЭКНИС', 'ECDIS', 'ЭКНИС', '电子海图系统', 'ЭКНИС'],
+            gps: ['display', 'GPS-навигатор', 'GPS Navigator', 'GPS-навигатор', 'GPS 导航仪', 'GPS-навигатор'],
+            sounder: ['display', 'Эхолот', 'Echo Sounder', 'Эхолот', '测深仪', 'Эхолот'],
+            compass: ['display', 'Спутниковый компас', 'Satellite Compass', 'Спутниктік компас', '卫星罗经', 'Спутниктик компас'],
+            navtex: ['radio', 'Приёмник NAVTEX', 'NAVTEX Receiver', 'NAVTEX қабылдағышы', 'NAVTEX 接收机', 'NAVTEX кабыл алгычы'],
+            mfd: ['display', 'Многофункциональный дисплей', 'Multifunction Display', 'Көпфункционалды дисплей', '多功能显示器', 'Көп функциялуу дисплей'],
+            ais: ['display', 'АИС-транспондер', 'AIS Transponder', 'АИС транспондері', 'AIS 应答器', 'АИС транспондери'],
+            autopilot: ['display', 'Автопилот', 'Autopilot', 'Автопилот', '自动舵', 'Автопилот'],
+            vhf: ['radio', 'УКВ-радиостанция', 'VHF Radio', 'УҚТ радиостанциясы', '甚高频电台', 'УКВ радиостанциясы'],
+            gmdss: ['radio', 'Терминал ГМССБ', 'GMDSS Terminal', 'ГМССБ терминалы', 'GMDSS 终端', 'ГМССБ терминалы'],
+            mfhf: ['radio', 'ПВ/КВ-радиостанция', 'MF/HF Radio', 'ОТ/ҚТ радиостанциясы', '中高频电台', 'ПВ/КВ радиостанциясы'],
+            epirb: ['radio', 'Аварийный радиобуй', 'EPIRB', 'Апаттық радиобуй', '应急示位标', 'Кырсык радиобую'],
+            gearbox: ['gearbox', 'Судовой редуктор', 'Marine Gearbox', 'Кеме редукторы', '船用齿轮箱', 'Кеме редуктору'],
+            separator: ['separator', 'Сепаратор', 'Separator', 'Сепаратор', '分油机', 'Сепаратор'],
+            thruster: ['thruster', 'Подруливающее устройство', 'Bow Thruster', 'Бұрғыш қондырғы', '侧推器', 'Маневрдик (подруль) түзүлүш'],
+            chiller: ['chiller', 'Судовой чиллер', 'Marine Chiller', 'Кеме чиллері', '船用冷水机组', 'Кеме чиллери']
+        };
+        // [ru, en, kz, zh, kg]
+        const catSub = {
+            engines: ['Комплектация и мощность — по запросу', 'Rating & scope of supply on request', 'Жиынтықталуы мен қуаты сұраныс бойынша', '功率及配置请询价', 'Комплектациясы жана кубаттуулугу суроо боюнча'],
+            oils: ['Поставка бочками и канистрами', 'Supplied in drums & pails', 'Бөшкемен және канистрмен жеткізу', '桶装及小包装供应', 'Бочка жана канистр менен жеткирилет'],
+            navigation: ['Комплектация — по запросу', 'Scope of supply on request', 'Жиынтықталуы сұраныс бойынша', '配置请询价', 'Комплектациясы суроо боюнча'],
+            auxiliary: ['Комплектация — по запросу', 'Scope of supply on request', 'Жиынтықталуы сұраныс бойынша', '配置请询价', 'Комплектациясы суроо боюнча']
+        };
+        // [category, kind, brand, model, brandGroup, verified figure (optional)]
+        const equipment = [
+            ['engines', 'engine', 'Caterpillar', 'C7.1', 'Caterpillar', '280–425 bhp'], ['engines', 'engine', 'Caterpillar', 'C12', 'Caterpillar', '340–490 bhp'],
+            ['engines', 'engine', 'Caterpillar', 'C18 ACERT', 'Caterpillar', '454–1136 bhp'], ['engines', 'engine', 'Caterpillar', 'C32', 'Caterpillar', '1900 bhp max'],
+            ['engines', 'engine', 'Caterpillar', '3508C', 'Caterpillar', '775–1100 bhp'], ['engines', 'engine', 'Caterpillar', '3512C HD', 'Caterpillar', '1340–2366 bhp'],
+            ['engines', 'engine', 'Caterpillar', '3516C', 'Caterpillar', '2000–3385 bhp'], ['engines', 'genset', 'Caterpillar', 'C9.3', 'Caterpillar', '200–300 ekW'],
+            ['engines', 'engine', 'Deutz', 'BF6M 1013 M', 'Deutz'], ['engines', 'engine', 'Deutz', 'BF6M 1015 M', 'Deutz', '214–240 kW'],
+            ['engines', 'engine', 'Deutz', 'TCD 2015 V8 M', 'Deutz'], ['engines', 'engine', 'Deutz', 'TBD 616 V12', 'Deutz'], ['engines', 'engine', 'Deutz', 'TBD 620 V12', 'Deutz'],
+            ['engines', 'engine', 'MAN', 'i6-800 (D2676)', 'MAN', '588 kW'], ['engines', 'engine', 'MAN', 'V8-1000 (D2868)', 'MAN', '735 kW'],
+            ['engines', 'engine', 'MAN', 'V8-1200 (D2868)', 'MAN', '882 kW'], ['engines', 'engine', 'MAN', 'V12-1400 (D2862)', 'MAN', '1029 kW'],
+            ['engines', 'engine', 'MAN', 'V12-1900 (D2862)', 'MAN', '1397 kW'],
+            ['engines', 'engine', 'MTU', '8V 2000 M72', 'MTU', '720 kW'], ['engines', 'engine', 'MTU', '10V 2000 M72', 'MTU', '900 kW'],
+            ['engines', 'engine', 'MTU', '12V 2000 M72', 'MTU', '1080 kW'], ['engines', 'engine', 'MTU', '16V 2000 M72', 'MTU'],
+            ['engines', 'engine', 'MTU', '16V 2000 M96L', 'MTU', '1939 kW'], ['engines', 'engine', 'MTU', '12V 4000 M63', 'MTU'],
+            ['engines', 'engine', 'MTU', '12V 4000 M73', 'MTU'], ['engines', 'engine', 'MTU', '16V 4000 M73', 'MTU'],
+            ['oils', 'engoil', 'Cat', 'DEO-ULS 15W-40', 'oils_group', 'API CK-4'], ['oils', 'coolant', 'Cat', 'ELC 50/50', 'oils_group'],
+            ['oils', 'engoil', 'Mobil', 'Mobilgard M440', 'oils_group', 'BN 40'], ['oils', 'engoil', 'Mobil', 'Mobilgard 412', 'oils_group'],
+            ['oils', 'engoil', 'Mobil', 'Delvac MX 15W-40', 'oils_group'],
+            ['oils', 'engoil', 'Shell', 'Gadinia S3 40', 'oils_group', 'BN 12'], ['oils', 'engoil', 'Shell', 'Argina S3 40', 'oils_group', 'BN 30'],
+            ['oils', 'engoil', 'Shell', 'Melina S 30', 'oils_group'], ['oils', 'engoil', 'Shell', 'Rimula R4 X 15W-40', 'oils_group'],
+            ['oils', 'engoil', 'Castrol', 'HLX 40', 'oils_group'], ['oils', 'engoil', 'Castrol', 'MHP 154', 'oils_group'],
+            ['oils', 'engoil', 'Lubmarine', 'Disola M 4015', 'oils_group'],
+            ['oils', 'hydoil', 'Mobil', 'DTE 10 Excel 46', 'oils_group'], ['oils', 'hydoil', 'Shell', 'Tellus S2 MX 46', 'oils_group'],
+            ['oils', 'gearoil', 'Mobil', 'Mobilgear 600 XP 220', 'oils_group'], ['oils', 'gearoil', 'Shell', 'Omala S2 GX 220', 'oils_group'], ['oils', 'gearoil', 'Castrol', 'Alpha SP 220', 'oils_group'],
+            ['navigation', 'radar', 'Furuno', 'FAR-2228-BB', 'nav_aux_group', 'X-band, 25 kW'], ['navigation', 'radar', 'Furuno', 'FAR-2218', 'nav_aux_group', 'X-band, 12 kW'],
+            ['navigation', 'radar', 'Simrad', 'HALO20+', 'nav_aux_group'], ['navigation', 'radar', 'Raymarine', 'Quantum 2', 'nav_aux_group'],
+            ['navigation', 'ecdis', 'Furuno', 'FMD-3200', 'nav_aux_group', '19"'], ['navigation', 'gps', 'Furuno', 'GP-170', 'nav_aux_group'],
+            ['navigation', 'gps', 'Furuno', 'GP-39', 'nav_aux_group', '4.2"'], ['navigation', 'sounder', 'Furuno', 'FCV-588', 'nav_aux_group'],
+            ['navigation', 'sounder', 'Furuno', 'FE-800', 'nav_aux_group', '50/200 kHz'], ['navigation', 'compass', 'Furuno', 'SC-70', 'nav_aux_group'],
+            ['navigation', 'navtex', 'Furuno', 'NX-700', 'nav_aux_group'], ['navigation', 'ais', 'Furuno', 'FA-170', 'nav_aux_group'],
+            ['navigation', 'autopilot', 'Simrad', 'AP70 Mk2', 'nav_aux_group'], ['navigation', 'mfd', 'Simrad', 'NSO evo3S', 'nav_aux_group'],
+            ['navigation', 'mfd', 'Raymarine', 'Axiom Pro 16 RVX', 'nav_aux_group'], ['navigation', 'mfd', 'Garmin', 'GPSMAP 8624', 'nav_aux_group'],
+            ['navigation', 'vhf', 'Sailor', '6222 VHF DSC Class A', 'nav_aux_group'], ['navigation', 'gmdss', 'Sailor', '6110 mini-C', 'nav_aux_group'],
+            ['navigation', 'mfhf', 'Sailor', '6310 MF/HF', 'nav_aux_group', '150 W'], ['navigation', 'epirb', 'McMurdo', 'SmartFind G8 AIS', 'nav_aux_group'],
+            ['navigation', 'epirb', 'Jotron', 'Tron 60AIS', 'nav_aux_group'],
+            ['auxiliary', 'gearbox', 'ZF', '2050', 'nav_aux_group'], ['auxiliary', 'gearbox', 'ZF', '3070', 'nav_aux_group'],
+            ['auxiliary', 'gearbox', 'Twin Disc', 'MGX-5136A QuickShift', 'nav_aux_group'], ['auxiliary', 'gearbox', 'Twin Disc', 'MGX-6599A QuickShift', 'nav_aux_group'],
+            ['auxiliary', 'separator', 'Alfa Laval', 'MAB 104', 'nav_aux_group'], ['auxiliary', 'separator', 'Alfa Laval', 'MIB 303', 'nav_aux_group'],
+            ['auxiliary', 'separator', 'Alfa Laval', 'PureBilge', 'nav_aux_group'],
+            ['auxiliary', 'thruster', 'Side-Power', 'SE170/250TC', 'nav_aux_group', '24V'], ['auxiliary', 'thruster', 'Side-Power', 'SE210/250TC', 'nav_aux_group', '24V'],
+            ['auxiliary', 'chiller', 'Webasto', 'BlueCool V-PRO 90', 'nav_aux_group']
+        ];
+
+        (function buildCatalog() {
+            let nextId = 1;
+            equipment.forEach(e => {
+                const k = kinds[e[1]], sub = catSub[e[0]], name = `${e[2]} ${e[3]}`, fig = e[5] ? ` (${e[5]})` : '';
+                products.push({
+                    id: nextId++, cat: e[0], brand: e[2], bg: e[4], oem: '', img: k[0], inStock: false,
+                    t: { ru: `${k[1]} ${name}${fig}`, en: `${name} ${k[2]}${fig}`, kz: `${name} ${k[3]}${fig}`, zh: `${name} ${k[4]}${fig}`, kg: `${name} ${k[5]}${fig}` },
+                    s: { ru: sub[0], en: sub[1], kz: sub[2], zh: sub[3], kg: sub[4] }
+                });
+            });
+            Object.keys(brandFits).forEach((brand, b) => {
+                partTypes.forEach((pt, i) => {
+                    [0, 2].forEach(shift => {
+                        const fit = brandFits[brand][(i + b + shift) % 4], kg = partTypesKg[pt[0]];
+                        products.push({
+                            id: nextId++, cat: 'parts', brand: brand, bg: brand, oem: '', img: pt[1], inStock: false,
+                            t: { ru: `${pt[2]} ${brand} (${fit})`, en: `${brand} ${pt[3]} (${fit})`, kz: `${brand} ${pt[4]} (${fit})`, zh: `${brand} ${pt[5]} (${fit})`, kg: `${brand} ${kg[0]} (${fit})` },
+                            s: { ru: pt[6], en: pt[7], kz: pt[8], zh: pt[9], kg: kg[1] }
+                        });
+                    });
+                });
+            });
+        })();
+
+        // ==================== 2c. PART ILLUSTRATIONS (clean inline SVG schematics) ====================
+        const ART = {
+            engine: '<rect x="26" y="30" width="62" height="32" rx="4" class="f"/><rect x="33" y="17" width="48" height="13" rx="2"/><path d="M41 17v-6M51 17v-6M61 17v-6M71 17v-6"/><circle cx="96" cy="46" r="12" class="f"/><circle cx="96" cy="46" r="3"/><circle cx="19" cy="50" r="7"/><path d="M30 62v6M84 62v6M22 68h70"/>',
+            filter: '<rect x="42" y="16" width="36" height="52" rx="6" class="f"/><rect x="47" y="9" width="26" height="7" rx="2"/><path d="M50 24v36M56 24v36M62 24v36M68 24v36"/><path d="M42 26h36M42 58h36"/>',
+            injector: '<rect x="53" y="8" width="14" height="26" rx="2" class="f"/><rect x="49" y="34" width="22" height="9" rx="2"/><path d="M55 43v18l5 11 5-11V43"/><rect x="67" y="13" width="14" height="8" rx="2"/><path d="M57 14h6M57 20h6M57 26h6"/>',
+            piston: '<rect x="38" y="12" width="44" height="28" rx="3" class="f"/><path d="M38 19h44M38 24h44M38 29h44"/><circle cx="60" cy="35" r="3"/><path d="M56 40l-2 18M64 40l2 18"/><circle cx="60" cy="64" r="9" class="f"/><circle cx="60" cy="64" r="4"/>',
+            turbo: '<circle cx="50" cy="44" r="23" class="f"/><circle cx="50" cy="44" r="7"/><path d="M50 21h38v15H71"/><path d="M50 37v-9M56 41l8-5M56 47l8 5M50 51v9M44 47l-8 5M44 41l-8-5"/>',
+            pump: '<circle cx="50" cy="44" r="20" class="f"/><circle cx="50" cy="44" r="5"/><path d="M50 24V11h24v9"/><rect x="70" y="37" width="24" height="14" rx="2"/><path d="M50 39v-8M55 44h8M50 49v8M45 44h-8M30 68h42M38 62l-4 6M62 62l4 6"/>',
+            impeller: '<circle cx="60" cy="40" r="27" class="f"/><circle cx="60" cy="40" r="7"/><path d="M60 33q8-10 4-20M67 40q10 8 20 4M60 47q-8 10-4 20M53 40q-10-8-20-4M65 35q12-2 16-12M65 45q2 12 12 16M55 45q-12 2-16 12M55 35q-2-12-12-16"/>',
+            gasket: '<rect x="12" y="22" width="96" height="36" rx="7" class="f"/><circle cx="33" cy="40" r="10"/><circle cx="60" cy="40" r="10"/><circle cx="87" cy="40" r="10"/><circle cx="19" cy="28" r="1.5"/><circle cx="101" cy="28" r="1.5"/><circle cx="19" cy="52" r="1.5"/><circle cx="101" cy="52" r="1.5"/><circle cx="46.5" cy="27" r="1.5"/><circle cx="73.5" cy="53" r="1.5"/>',
+            valve: '<path d="M40 10v40M80 10v40"/><path d="M26 62q14-14 28 0z" class="f"/><path d="M66 62q14-14 28 0z" class="f"/><path d="M34 16h12l-12 5h12l-12 5h12l-12 5h12M74 16h12l-12 5h12l-12 5h12l-12 5h12"/><path d="M33 12h14M73 12h14"/>',
+            bearing: '<path d="M28 44a32 32 0 0 1 64 0h-9a23 23 0 0 0-46 0z" class="f"/><path d="M28 54a32 32 0 0 0 64 0h-9a23 23 0 0 1-46 0z" class="f"/><path d="M60 12v9M60 77v-9"/>',
+            rings: '<path d="M64 13a28 28 0 1 0 6 2" /><circle cx="60" cy="41" r="19" class="f"/><circle cx="60" cy="41" r="10"/>',
+            cooler: '<rect x="22" y="22" width="76" height="36" rx="4" class="f"/><path d="M31 22v36M39 22v36M47 22v36M55 22v36M63 22v36M71 22v36M79 22v36M87 22v36"/><rect x="10" y="33" width="12" height="14" rx="2"/><rect x="98" y="33" width="12" height="14" rx="2"/>',
+            electric: '<rect x="26" y="24" width="52" height="32" rx="9" class="f"/><rect x="78" y="31" width="16" height="18" rx="2"/><circle cx="102" cy="40" r="6"/><path d="M36 24v32M68 24v32M42 24v-7M56 24v-7"/><path d="M50 33l-5 8h8l-5 8"/>',
+            belt: '<circle cx="36" cy="40" r="18" class="f"/><circle cx="36" cy="40" r="4"/><circle cx="90" cy="46" r="10" class="f"/><circle cx="90" cy="46" r="3"/><path d="M38 22l54 14M38 58l52-2"/>',
+            sensor: '<rect x="49" y="8" width="22" height="18" rx="3" class="f"/><path d="M45 26h30l4 7-4 7H45l-4-7z"/><rect x="52" y="40" width="16" height="20"/><path d="M52 45h16M52 50h16M52 55h16M56 60v8h8v-8"/>',
+            anode: '<rect x="28" y="27" width="64" height="26" rx="13" class="f"/><path d="M12 40h16M92 40h16"/><circle cx="46" cy="40" r="3"/><circle cx="74" cy="40" r="3"/>',
+            bellows: '<path d="M10 30h20M10 50h20M90 30h20M90 50h20"/><path d="M30 26v28M36 22v36M42 26v28M48 22v36M54 26v28M60 22v36M66 26v28M72 22v36M78 26v28M84 22v36M90 26v28"/><path d="M30 26l6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4M30 54l6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4 6 4 6-4"/>',
+            mount: '<path d="M24 66h72M32 66V56h56v10"/><path d="M40 56l6-22h28l6 22z" class="f"/><rect x="48" y="26" width="24" height="8" rx="2"/><path d="M60 26V10M54 14h12M54 19h12"/>',
+            drum: '<rect x="38" y="9" width="44" height="62" rx="5" class="f"/><path d="M38 27h44M38 53h44"/><circle cx="52" cy="16" r="2.5"/><circle cx="60" cy="40" r="6"/>',
+            canister: '<rect x="38" y="24" width="44" height="46" rx="5" class="f"/><path d="M46 24v-9h20v9"/><rect x="68" y="14" width="10" height="10" rx="2"/><path d="M48 38h24M48 46h24M48 54h14"/>',
+            radar: '<rect x="50" y="50" width="20" height="20" rx="3" class="f"/><rect x="16" y="38" width="88" height="12" rx="6" class="f"/><path d="M44 28a22 22 0 0 1 32 0M36 20a34 34 0 0 1 48 0"/>',
+            display: '<rect x="20" y="12" width="80" height="48" rx="5" class="f"/><path d="M50 60v9M70 60v9M40 69h40"/><circle cx="46" cy="36" r="14"/><path d="M46 36l9-9M46 22v28M32 36h28"/><path d="M70 26h20M70 34h20M70 42h12"/>',
+            radio: '<rect x="18" y="22" width="68" height="38" rx="5" class="f"/><rect x="25" y="29" width="30" height="15" rx="2"/><circle cx="70" cy="37" r="7"/><path d="M26 52h6M37 52h6M48 52h6"/><rect x="94" y="16" width="12" height="46" rx="5"/><path d="M86 50q6 12 12 12"/>',
+            gearbox: '<circle cx="44" cy="44" r="18" stroke-dasharray="5 4" stroke-width="5"/><circle cx="44" cy="44" r="13" class="f"/><circle cx="44" cy="44" r="4"/><circle cx="84" cy="32" r="10" stroke-dasharray="4 3.5" stroke-width="5"/><circle cx="84" cy="32" r="6" class="f"/>',
+            thruster: '<rect x="14" y="22" width="92" height="36" rx="18" class="f"/><circle cx="60" cy="40" r="5"/><ellipse cx="60" cy="27" rx="5" ry="8"/><ellipse cx="60" cy="53" rx="5" ry="8"/><path d="M60 22V10M52 10h16"/>',
+            separator: '<path d="M42 22h36l10 30H32z" class="f"/><rect x="38" y="52" width="44" height="16" rx="3"/><path d="M60 22V9h22M48 30l-4 14M60 30v14M72 30l4 14"/>',
+            watermaker: '<rect x="16" y="14" width="66" height="13" rx="6.5" class="f"/><rect x="16" y="33" width="66" height="13" rx="6.5" class="f"/><rect x="16" y="52" width="66" height="13" rx="6.5" class="f"/><path d="M98 26q-9 12-9 18a9 9 0 0 0 18 0q0-6-9-18z"/>',
+            chiller: '<rect x="18" y="16" width="84" height="50" rx="5" class="f"/><circle cx="46" cy="41" r="17"/><circle cx="46" cy="41" r="3"/><path d="M46 38q4-8 0-14M49 41q8 4 14 0M46 44q-4 8 0 14M43 41q-8-4-14 0"/><path d="M74 28h18M74 37h18M74 46h18M74 55h18"/>',
+            liner: '<path d="M40 14h40v52H40z" class="f"/><ellipse cx="60" cy="14" rx="20" ry="5"/><path d="M40 66a20 5 0 0 0 40 0M36 20h48M40 56h40M40 60h40"/>',
+            shaft: '<path d="M8 40h14M98 40h14"/><rect x="22" y="34" width="10" height="12" class="f"/><rect x="32" y="22" width="8" height="36" rx="2" class="f"/><rect x="40" y="24" width="10" height="10"/><rect x="50" y="22" width="8" height="36" rx="2" class="f"/><rect x="58" y="34" width="8" height="12"/><rect x="66" y="22" width="8" height="36" rx="2" class="f"/><rect x="74" y="46" width="10" height="10"/><rect x="84" y="22" width="8" height="36" rx="2" class="f"/><rect x="92" y="34" width="6" height="12" class="f"/>',
+            ecu: '<rect x="24" y="18" width="72" height="40" rx="4" class="f"/><rect x="36" y="58" width="48" height="10" rx="2"/><path d="M42 61v4M48 61v4M54 61v4M60 61v4M66 61v4M72 61v4M78 61v4M32 26h56M32 34h56M32 42h56M32 50h56"/><circle cx="29" cy="23" r="1.5"/><circle cx="91" cy="23" r="1.5"/>',
+            box: '<path d="M60 10l36 16v30L60 72 24 56V26z" class="f"/><path d="M24 26l36 16 36-16M60 42v30"/>'
+        };
+
+        function partArt(kind) {
+            return `<svg viewBox="0 0 120 80" width="168" height="112" fill="none" stroke="#162A45" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><style>.f{fill:#EAB308;fill-opacity:.28}</style>${ART[kind] || ART.box}</svg>`;
+        }
+
+        // ==================== 3. STATE ====================
+        const state = {
+            lang: 'ru',
+            cat: 'all',
+            brand: 'all',
+            search: '',
+            visible: 12,
+            rfq: [] // { id, qty }
+        };
+
+        // ==================== 4. LANGUAGE SWITCHING ====================
+        function refreshIcons() {
+            try {
+                if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                    window.lucide.createIcons();
+                }
+            } catch (err) {
+                console.warn('Icons refresh skipped:', err);
+            }
+        }
+
+        function setLang(lang) {
+            if (!i18n[lang]) return;
+            state.lang = lang;
+            document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang === 'kg' ? 'ky' : lang === 'kz' ? 'kk' : lang;
+
+            const langSelect = document.getElementById('lang-select');
+            if (langSelect && langSelect.value !== lang) langSelect.value = lang;
+
+            const dict = i18n[lang];
+            const totalCount = String(products.length);
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const k = el.getAttribute('data-i18n');
+                if (dict[k]) el.textContent = dict[k].replace(/\{count\}/g, totalCount);
+            });
+            document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+                const k = el.getAttribute('data-i18n-ph');
+                if (dict[k]) el.placeholder = dict[k];
+            });
+            const heroStat = document.getElementById('hero-stat-count');
+            if (heroStat) heroStat.textContent = totalCount;
+
+            renderFilters();
+            renderCatalog();
+            renderRfqDrawer();
+        }
+
+        // ==================== 5. FILTERING & RENDERING ====================
+        function getFilteredProducts() {
+            const q = state.search.trim().toLowerCase();
+            return products.filter(p => {
+                const okCat = state.cat === 'all' || p.cat === state.cat;
+                const okBrand = state.brand === 'all' || p.bg === state.brand;
+                const okSearch = !q ||
+                    p.oem.toLowerCase().includes(q) ||
+                    p.brand.toLowerCase().includes(q) ||
+                    p.t[state.lang].toLowerCase().includes(q) ||
+                    p.t.en.toLowerCase().includes(q) ||
+                    p.s[state.lang].toLowerCase().includes(q);
+                return okCat && okBrand && okSearch;
+            });
+        }
+
+        function renderFilters() {
+            const d = i18n[state.lang];
+            const cats = [
+                { id: 'all', label: d.cat_all },
+                { id: 'engines', label: d.cat_engines },
+                { id: 'parts', label: d.cat_parts },
+                { id: 'oils', label: d.cat_oils },
+                { id: 'navigation', label: d.cat_navigation },
+                { id: 'auxiliary', label: d.cat_auxiliary }
+            ];
+
+            document.getElementById('cat-tabs').innerHTML = cats.map(c => {
+                const count = c.id === 'all' ? products.length : products.filter(p => p.cat === c.id).length;
+                const active = state.cat === c.id;
+                return `<button type="button" data-set-cat="${c.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${active ? 'bg-navy-900 text-white shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${c.label} <span class="opacity-70 ml-0.5">(${count})</span></button>`;
+            }).join('');
+
+            const brs = [
+                { id: 'all', label: d.br_all },
+                { id: 'Caterpillar', label: 'Caterpillar' },
+                { id: 'Deutz', label: 'Deutz' },
+                { id: 'MAN', label: 'MAN' },
+                { id: 'MTU', label: 'MTU' },
+                { id: 'oils_group', label: d.br_oils },
+                { id: 'nav_aux_group', label: d.br_nav }
+            ];
+
+            document.getElementById('brand-pills').innerHTML = brs.map(b => {
+                const active = state.brand === b.id;
+                return `<button type="button" data-set-brand="${b.id}" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold transition-all ${active ? 'bg-gold-500 text-navy-950 shadow-sm' : 'bg-slate-100 text-slate-600 hover:bg-slate-200'}">${b.label}</button>`;
+            }).join('');
+
+            const resetBtn = document.getElementById('btn-reset');
+            if (state.cat !== 'all' || state.brand !== 'all' || state.search.trim() !== '') {
+                resetBtn.classList.remove('hidden');
+            } else {
+                resetBtn.classList.add('hidden');
+            }
+        }
+
+        function getCatIconName(cat) {
+            if (cat === 'engines') return 'cog';
+            if (cat === 'parts') return 'wrench';
+            if (cat === 'oils') return 'droplets';
+            if (cat === 'navigation') return 'radar';
+            return 'anchor';
+        }
+
+        function renderCatalog() {
+            const list = getFilteredProducts();
+            const d = i18n[state.lang];
+            const grid = document.getElementById('catalog-grid');
+            const empty = document.getElementById('catalog-empty');
+            const pag = document.getElementById('pagination-controls');
+            const summary = document.getElementById('catalog-summary');
+
+            if (list.length === 0) {
+                grid.innerHTML = '';
+                pag.innerHTML = '';
+                summary.textContent = '';
+                empty.classList.remove('hidden');
+                refreshIcons();
+                return;
+            }
+
+            empty.classList.add('hidden');
+            const slice = list.slice(0, state.visible);
+            summary.textContent = `${d.showing} ${slice.length} ${d.of} ${list.length}`;
+
+            grid.innerHTML = slice.map(p => {
+                const inCart = state.rfq.find(x => x.id === p.id);
+                const catName = d['cat_' + p.cat] || p.cat;
+                return `
+                    <article class="bg-white rounded-2xl border border-slate-200 hover:border-gold-500 hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+                        <div class="relative h-36 flex items-center justify-center bg-gradient-to-br from-slate-100 to-slate-200/90 overflow-hidden">
+                            <div class="group-hover:scale-110 transition-transform duration-300">${partArt(p.img)}</div>
+                        </div>
+                        <div class="p-4 bg-gradient-to-br from-navy-900 to-navy-800 flex items-center justify-between gap-2">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-10 h-10 rounded-xl bg-white/5 border border-white/10 flex items-center justify-center shrink-0 text-gold-400">
+                                    <i data-lucide="${getCatIconName(p.cat)}" class="w-5 h-5"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="block text-[11px] font-bold uppercase tracking-wider text-gold-400 truncate">${p.brand}</span>
+                                    ${p.oem ? `<button type="button" data-copy-oem="${p.oem}" title="Copy OEM" class="inline-flex items-center gap-1 text-xs font-mono text-slate-200 hover:text-gold-400 mt-0.5 truncate max-w-full">
+                                        <span>${p.oem}</span>
+                                        <i data-lucide="copy" class="w-3 h-3 opacity-60 shrink-0"></i>
+                                    </button>` : `<span class="block text-xs font-mono text-slate-300 mt-0.5 truncate">${d.oem_by_sn}</span>`}
+                                </div>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-lg text-[10px] font-bold shrink-0 bg-gold-500/20 text-gold-400 border border-gold-500/30">
+                                ${d.on_order}
+                            </span>
+                        </div>
+
+                        <div class="p-5 flex-1 flex flex-col">
+                            <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wide mb-1">${catName}</div>
+                            <h3 class="font-display font-bold text-sm sm:text-base text-navy-900 leading-snug group-hover:text-gold-600 transition-colors">${p.t[state.lang]}</h3>
+                            <p class="mt-2 text-xs text-slate-500 leading-relaxed flex-1">${p.s[state.lang]}</p>
+
+                            <div class="mt-4 pt-4 border-t border-slate-100 flex items-center justify-between gap-2">
+                                <span class="text-xs font-semibold text-slate-400">${d.price_lead}</span>
+                                ${inCart ? `
+                                    <div class="inline-flex items-center gap-1.5 bg-navy-900 text-white rounded-xl p-1">
+                                        <button type="button" data-qty-id="${p.id}" data-qty-delta="-1" class="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center font-bold">−</button>
+                                        <span class="text-xs font-bold w-6 text-center font-mono">${inCart.qty}</span>
+                                        <button type="button" data-qty-id="${p.id}" data-qty-delta="1" class="w-7 h-7 rounded-lg hover:bg-white/15 flex items-center justify-center font-bold">+</button>
+                                    </div>
+                                ` : `
+                                    <button type="button" data-add-rfq="${p.id}" class="px-3.5 py-2 rounded-xl bg-navy-900 hover:bg-gold-500 text-white hover:text-navy-950 text-xs font-bold transition-all active:scale-95">
+                                        ${d.add_rfq}
+                                    </button>
+                                `}
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Pagination buttons
+            if (list.length > state.visible) {
+                pag.innerHTML = `
+                    <button type="button" data-action="show-more" class="px-6 py-3 rounded-xl bg-navy-900 hover:bg-navy-800 text-white font-bold text-sm transition-colors shadow-sm">
+                        ${d.show_more}
+                    </button>
+                    <button type="button" data-action="show-all" class="px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-navy-900 border border-slate-300 font-bold text-sm transition-colors">
+                        ${d.show_all} (${list.length})
+                    </button>
+                `;
+            } else {
+                pag.innerHTML = '';
+            }
+
+            refreshIcons();
+        }
+
+        function setCat(c) { state.cat = c; state.visible = 12; renderFilters(); renderCatalog(); }
+        function setBrand(b) { state.brand = b; state.visible = 12; renderFilters(); renderCatalog(); }
+        function onSearchInput(v) { state.search = v; state.visible = 12; renderFilters(); renderCatalog(); }
+        function showMore() { state.visible += 12; renderCatalog(); }
+        function showAll() { state.visible = products.length; renderCatalog(); }
+
+        function handleHeroSearch(e) {
+            e.preventDefault();
+            const val = document.getElementById('hero-search-input').value;
+            state.search = val;
+            state.visible = 12;
+            document.getElementById('catalog-search').value = val;
+            renderFilters();
+            renderCatalog();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function jumpToBrand(b) {
+            state.brand = b;
+            state.cat = 'all';
+            state.visible = 12;
+            renderFilters();
+            renderCatalog();
+            document.getElementById('catalog').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function resetFilters() {
+            state.cat = 'all'; state.brand = 'all'; state.search = ''; state.visible = 12;
+            document.getElementById('catalog-search').value = '';
+            document.getElementById('hero-search-input').value = '';
+            renderFilters();
+            renderCatalog();
+        }
+
+        // ==================== 6. RFQ CART LOGIC ====================
+        function addToRfq(id) {
+            const item = state.rfq.find(x => x.id === id);
+            if (item) item.qty++;
+            else state.rfq.push({ id, qty: 1 });
+            renderCatalog();
+            renderRfqDrawer();
+            showToast(i18n[state.lang].toast_added);
+        }
+
+        function changeQty(id, delta) {
+            const item = state.rfq.find(x => x.id === id);
+            if (!item) return;
+            item.qty += delta;
+            if (item.qty <= 0) state.rfq = state.rfq.filter(x => x.id !== id);
+            renderCatalog();
+            renderRfqDrawer();
+        }
+
+        function removeRfq(id) {
+            state.rfq = state.rfq.filter(x => x.id !== id);
+            renderCatalog();
+            renderRfqDrawer();
+        }
+
+        function renderRfqDrawer() {
+            const total = state.rfq.reduce((a, b) => a + b.qty, 0);
+            document.getElementById('header-rfq-count').textContent = total;
+            const mobileCount = document.getElementById('mobile-rfq-count');
+            if (mobileCount) mobileCount.textContent = total;
+            const listEl = document.getElementById('rfq-list');
+            const footer = document.getElementById('rfq-footer');
+            const d = i18n[state.lang];
+
+            if (state.rfq.length === 0) {
+                listEl.innerHTML = `
+                    <div class="text-center py-12">
+                        <i data-lucide="clipboard-list" class="w-12 h-12 mx-auto text-slate-300 mb-3"></i>
+                        <p class="font-display font-bold text-navy-900">${d.drawer_empty_t}</p>
+                        <p class="text-xs text-slate-500 mt-1">${d.drawer_empty_d}</p>
+                    </div>`;
+                footer.classList.add('hidden');
+                refreshIcons();
+                return;
+            }
+
+            footer.classList.remove('hidden');
+            listEl.innerHTML = state.rfq.map(item => {
+                const p = products.find(x => x.id === item.id);
+                if (!p) return '';
+                return `
+                    <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-2.5">
+                        <div class="flex items-start justify-between gap-2">
+                            <div>
+                                <span class="text-[10px] font-mono font-bold text-gold-600">${p.oem ? p.brand + ' • ' + p.oem : p.brand}</span>
+                                <h4 class="font-semibold text-xs sm:text-sm text-navy-900 leading-snug mt-0.5">${p.t[state.lang]}</h4>
+                            </div>
+                            <button type="button" data-remove-rfq="${p.id}" class="text-slate-400 hover:text-red-500 p-1"><i data-lucide="trash-2" class="w-4 h-4"></i></button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] text-slate-500">${d.on_order}</span>
+                            <div class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-lg p-0.5">
+                                <button type="button" data-qty-id="${p.id}" data-qty-delta="-1" class="w-6 h-6 rounded hover:bg-slate-100 font-bold text-xs">−</button>
+                                <span class="text-xs font-bold w-5 text-center font-mono">${item.qty}</span>
+                                <button type="button" data-qty-id="${p.id}" data-qty-delta="1" class="w-6 h-6 rounded hover:bg-slate-100 font-bold text-xs">+</button>
+                            </div>
+                        </div>
+                    </div>`;
+            }).join('');
+            refreshIcons();
+        }
+
+        function buildRfqMessage() {
+            const nameEl = document.getElementById('rfq-name');
+            const compEl = document.getElementById('rfq-company');
+            const contactEl = document.getElementById('rfq-contact');
+            const commentEl = document.getElementById('rfq-comment');
+
+            const name = nameEl ? nameEl.value.trim() : '';
+            const comp = compEl ? compEl.value.trim() : '';
+            const contact = contactEl ? contactEl.value.trim() : '';
+            const comment = commentEl ? commentEl.value.trim() : '';
+
+            const itemLines = state.rfq.map((item, idx) => {
+                const p = products.find(x => x.id === item.id);
+                if (!p) return null;
+                return `${idx + 1}. ${p.oem ? '[' + p.oem + '] ' : ''}${p.t[state.lang]} — x${item.qty}`;
+            }).filter(Boolean);
+
+            const lines = [
+                `RFQ — ${i18n[state.lang].comp_short}`,
+                '--------------------------------',
+                ...itemLines,
+                '--------------------------------'
+            ];
+            if (name) lines.push(`Name: ${name}`);
+            if (comp) lines.push(`Company: ${comp}`);
+            if (contact) lines.push(`Contact: ${contact}`);
+            if (comment) lines.push(`Comment: ${comment}`);
+            return lines.join('\n');
+        }
+
+        // Opens an external link through a real <a> element (works in iOS Safari and embedded viewers)
+        function openLink(url) {
+            const a = document.createElement('a');
+            a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+            document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        }
+
+        function sendRfqWhatsApp() {
+            try {
+                const msg = buildRfqMessage();
+                openLink(`https://wa.me/996556491090?text=${encodeURIComponent(msg)}`);
+            } catch (err) {
+                console.error('WhatsApp open failed:', err);
+            }
+        }
+
+        function sendRfqEmail() {
+            try {
+                const msg = buildRfqMessage();
+                const subj = `RFQ Request — Azellus Prima LLC`;
+                showToast(i18n[state.lang].toast_mail_open);
+                window.location.href = `mailto:info@azellus-prima.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+            } catch (err) {
+                console.error('Email open failed:', err);
+            }
+        }
+
+        function copyRfqText() {
+            const msg = buildRfqMessage();
+            copyText(msg, i18n[state.lang].toast_rfq_copied);
+        }
+
+        function toggleDrawer(open) {
+            const overlay = document.getElementById('rfq-overlay');
+            const drawer = document.getElementById('rfq-drawer');
+            if (!overlay || !drawer) return;
+            if (open) {
+                overlay.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    overlay.classList.remove('opacity-0');
+                    drawer.classList.remove('translate-x-full');
+                });
+            } else {
+                overlay.classList.add('opacity-0');
+                drawer.classList.add('translate-x-full');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                }, 300);
+            }
+        }
+
+        // ==================== 7. S/N FORM & REQUISITES COPY ====================
+        function buildSnMessage() {
+            const brand = document.getElementById('sn-brand').value;
+            const model = document.getElementById('sn-model').value.trim();
+            const parts = document.getElementById('sn-parts').value.trim();
+            const name = document.getElementById('sn-name').value.trim();
+            const contact = document.getElementById('sn-contact').value.trim();
+
+            return [
+                `S/N Part Lookup — Azellus Prima LLC`,
+                `Brand: ${brand}`,
+                `Model / S/N: ${model || '-'}`,
+                `Parts: ${parts || '-'}`,
+                `Client: ${name || '-'}`,
+                `Contact: ${contact || '-'}`
+            ].join('\n');
+        }
+
+        function submitSnForm(e) {
+            e.preventDefault();
+            try {
+                const msg = buildSnMessage();
+                const subj = `Engine S/N Part Lookup — Azellus Prima LLC`;
+                showToast(i18n[state.lang].toast_mail_open);
+                window.location.href = `mailto:info@azellus-prima.com?subject=${encodeURIComponent(subj)}&body=${encodeURIComponent(msg)}`;
+            } catch (err) {
+                console.error('S/N Email open failed:', err);
+            }
+        }
+
+        function sendSnWhatsApp() {
+            try {
+                const msg = buildSnMessage();
+                openLink(`https://wa.me/996556491090?text=${encodeURIComponent(msg)}`);
+            } catch (err) {
+                console.error('WhatsApp S/N open failed:', err);
+            }
+        }
+
+        function copyText(text, toastMsg) {
+            try {
+                const ta = document.createElement('textarea');
+                ta.value = text;
+                ta.setAttribute('readonly', '');
+                ta.style.position = 'fixed';
+                ta.style.top = '-9999px';
+                ta.style.left = '-9999px';
+                document.body.appendChild(ta);
+                ta.select();
+                document.execCommand('copy');
+                document.body.removeChild(ta);
+                if (toastMsg) showToast(toastMsg);
+            } catch (err) {
+                console.error('Copy failed:', err);
+            }
+        }
+
+        function copyRequisites() {
+            const d = i18n[state.lang];
+            const lines = [
+                d.comp_full,
+                `${d.req_lbl_dir}: ${d.comp_director}`,
+                'INN: 03006202210223',
+                'OKPO: 31546603',
+                'Reg: 207375-3301-ООО',
+                `${d.req_lbl_addr}: ${d.comp_addr}`,
+                'Tel: +996 556 491 090',
+                'Email: info@azellus-prima.com'
+            ];
+            copyText(lines.join('\n'), d.toast_req);
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            if (menu) menu.classList.toggle('hidden');
+        }
+
+        let toastTimer;
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const msgEl = document.getElementById('toast-msg');
+            if (!toast || !msgEl) return;
+            msgEl.textContent = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 3000);
+        }
+
+        // Delegated event handling (eliminates inline onclick/onsubmit/oninput global scope issues)
+        function bindEvents() {
+            document.addEventListener('click', (e) => {
+                if (!(e.target instanceof Element)) return;
+
+                const langBtn = e.target.closest('[data-lang]');
+                if (langBtn) { setLang(langBtn.dataset.lang); return; }
+
+                const jumpBtn = e.target.closest('[data-jump-brand]');
+                if (jumpBtn) { jumpToBrand(jumpBtn.dataset.jumpBrand); return; }
+
+                const catBtn = e.target.closest('[data-set-cat]');
+                if (catBtn) { setCat(catBtn.dataset.setCat); return; }
+
+                const brandBtn = e.target.closest('[data-set-brand]');
+                if (brandBtn) { setBrand(brandBtn.dataset.setBrand); return; }
+
+                const copyOemBtn = e.target.closest('[data-copy-oem]');
+                if (copyOemBtn) {
+                    const oem = copyOemBtn.dataset.copyOem;
+                    copyText(oem, `${i18n[state.lang].toast_oem}${oem}`);
+                    return;
+                }
+
+                const addRfqBtn = e.target.closest('[data-add-rfq]');
+                if (addRfqBtn) { addToRfq(Number(addRfqBtn.dataset.addRfq)); return; }
+
+                const qtyBtn = e.target.closest('[data-qty-id]');
+                if (qtyBtn) { changeQty(Number(qtyBtn.dataset.qtyId), Number(qtyBtn.dataset.qtyDelta)); return; }
+
+                const removeBtn = e.target.closest('[data-remove-rfq]');
+                if (removeBtn) { removeRfq(Number(removeBtn.dataset.removeRfq)); return; }
+
+                const actionEl = e.target.closest('[data-action]');
+                if (!actionEl) return;
+
+                switch (actionEl.dataset.action) {
+                    case 'open-drawer': toggleDrawer(true); break;
+                    case 'close-drawer': toggleDrawer(false); break;
+                    case 'toggle-mobile-menu': toggleMobileMenu(); break;
+                    case 'reset-filters': resetFilters(); break;
+                    case 'show-more': showMore(); break;
+                    case 'show-all': showAll(); break;
+                    case 'sn-whatsapp': sendSnWhatsApp(); break;
+                    case 'copy-requisites': copyRequisites(); break;
+                    case 'rfq-whatsapp': sendRfqWhatsApp(); break;
+                    case 'rfq-email': sendRfqEmail(); break;
+                    case 'rfq-copy': copyRfqText(); break;
+                }
+            });
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') toggleDrawer(false);
+            });
+
+            const langSelect = document.getElementById('lang-select');
+            if (langSelect) langSelect.addEventListener('change', (e) => setLang(e.target.value));
+
+            const heroForm = document.getElementById('hero-search-form');
+            if (heroForm) heroForm.addEventListener('submit', handleHeroSearch);
+
+            const snForm = document.getElementById('sn-form');
+            if (snForm) snForm.addEventListener('submit', submitSnForm);
+
+            const catalogSearch = document.getElementById('catalog-search');
+            if (catalogSearch) catalogSearch.addEventListener('input', (e) => onSearchInput(e.target.value));
+        }
+
+        // ==================== INIT ====================
+        let isInitialized = false;
+        function initApp() {
+            if (isInitialized) return;
+            isInitialized = true;
+            try {
+                bindEvents();
+                setLang('ru');
+                refreshIcons();
+            } catch (err) {
+                console.error('App init error:', err);
+            }
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initApp);
+        } else {
+            initApp();
+        }
+        window.addEventListener('load', refreshIcons);
+    </script>
+</body>
+</html>
